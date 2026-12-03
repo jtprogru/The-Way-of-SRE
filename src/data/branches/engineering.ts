@@ -121,6 +121,7 @@ export const engineering: BranchSource = {
         'ChatOps',
       ],
       leaves: [
+        { id: 'toil-identification', label: 'Toil Identification', priority: 'mandatory' },
         { id: 'toil-tracking', label: 'Toil Tracking', priority: 'mandatory' },
         {
           id: 'toil-automation',
