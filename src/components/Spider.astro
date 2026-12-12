@@ -69,61 +69,58 @@ const isSingle = branches.length === 1;
         <ul class="board-l1-list">
           {branch.l1.map((l1) => {
             const hasLeaves = !!(l1.leaves && l1.leaves.length > 0);
-            // В compact-режиме листья всегда развёрнуты, шевронов нет
-            const expanded = compact ? 'true' : 'false';
+            // В compact-режиме листья всегда видны. У пустых карточек нечего сворачивать.
+            const collapsible = hasLeaves && !compact;
+            const Panel = collapsible ? 'details' : 'div';
+            const Head = collapsible ? 'summary' : 'div';
             return (
-              <li class="board-l1" data-priority={l1.priority} data-expanded={expanded}>
-                <div class="board-l1-head">
-                  <a class="board-l1-link" href={link(l1Href(branch, l1))}>
-                    <span
-                      class="priority-dot"
-                      data-priority={l1.priority}
-                      title={priorityLabels[l1.priority].ru}
-                      aria-label={`Приоритет: ${priorityLabels[l1.priority].ru}`}
-                    ></span>
-                    <span class="board-l1-label">{l1.label}</span>
-                  </a>
-                  {hasLeaves && !compact && (
-                    <button
-                      type="button"
-                      class="board-l1-toggle"
-                      aria-expanded="false"
-                      aria-label={`Развернуть подкомпетенции: ${l1.label}`}
-                    >
+              <li class="board-l1" data-priority={l1.priority}>
+                <Panel>
+                  <Head class="board-l1-head">
+                    <a class="board-l1-link" href={link(l1Href(branch, l1))}>
+                      <span
+                        class="priority-dot"
+                        data-priority={l1.priority}
+                        title={priorityLabels[l1.priority].ru}
+                        aria-label={`Приоритет: ${priorityLabels[l1.priority].ru}`}
+                      ></span>
+                      <span class="board-l1-label">{l1.label}</span>
+                    </a>
+                    {collapsible && (
                       <svg viewBox="0 0 24 24" aria-hidden="true" class="chevron">
                         <path d="M6 9l6 6 6-6" />
                       </svg>
-                    </button>
+                    )}
+                  </Head>
+                  {hasLeaves && (
+                    <ul class="board-leaves">
+                      {l1.leaves!.map((leaf) => (
+                        <li>
+                          <a
+                            class="board-leaf"
+                            href={link(leaf.href)}
+                            data-priority={leaf.priority}
+                            title={`Приоритет: ${priorityLabels[leaf.priority].ru}`}
+                          >{leaf.label}</a>
+                          {(leaf.children ?? []).length > 0 && (
+                            <ul class="board-subleaves">
+                              {leaf.children!.map((child) => (
+                                <li>
+                                  <a
+                                    class="board-leaf board-leaf--sub"
+                                    href={link(child.href)}
+                                    data-priority={child.priority}
+                                    title={`Приоритет: ${priorityLabels[child.priority].ru}`}
+                                  >{child.label}</a>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
                   )}
-                </div>
-                {hasLeaves && (
-                  <ul class="board-leaves">
-                    {l1.leaves!.map((leaf) => (
-                      <li>
-                        <a
-                          class="board-leaf"
-                          href={link(leaf.href)}
-                          data-priority={leaf.priority}
-                          title={`Приоритет: ${priorityLabels[leaf.priority].ru}`}
-                        >{leaf.label}</a>
-                        {(leaf.children ?? []).length > 0 && (
-                          <ul class="board-subleaves">
-                            {leaf.children!.map((child) => (
-                              <li>
-                                <a
-                                  class="board-leaf board-leaf--sub"
-                                  href={link(child.href)}
-                                  data-priority={child.priority}
-                                  title={`Приоритет: ${priorityLabels[child.priority].ru}`}
-                                >{child.label}</a>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                </Panel>
               </li>
             );
           })}
@@ -167,37 +164,10 @@ const isSingle = branches.length === 1;
       });
     }
 
-    // Per-L1 collapse (chevron)
-    function setL1Expanded(l1, expanded) {
-      l1.setAttribute('data-expanded', expanded ? 'true' : 'false');
-      var btn = l1.querySelector('.board-l1-toggle');
-      if (btn) {
-        btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
-        var label = l1.querySelector('.board-l1-label');
-        var labelText = label ? label.textContent : '';
-        btn.setAttribute(
-          'aria-label',
-          (expanded ? 'Свернуть подкомпетенции: ' : 'Развернуть подкомпетенции: ') + labelText
-        );
-      }
-    }
-
-    board.querySelectorAll('.board-l1-toggle').forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var l1 = btn.closest('.board-l1');
-        if (!l1) return;
-        var isExpanded = l1.getAttribute('data-expanded') !== 'false';
-        setL1Expanded(l1, !isExpanded);
-      });
-    });
-
-    // Global «свернуть всё» / «развернуть всё»
+    // Отдельные карточки раскрывает сам браузер, в том числе при поиске по странице.
     function applyGlobalCollapse(collapsed) {
-      board.querySelectorAll('.board-l1').forEach(function (l1) {
-        // Только L1 с листьями — у безлистовых нет кнопки и нечего сворачивать
-        if (l1.querySelector('.board-leaves')) {
-          setL1Expanded(l1, !collapsed);
-        }
+      board.querySelectorAll('details').forEach(function (panel) {
+        panel.open = !collapsed;
       });
       if (collapseBtn) {
         collapseBtn.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
@@ -387,7 +357,7 @@ const isSingle = branches.length === 1;
     transition: opacity 0.2s ease;
   }
 
-  /* L1-head = ссылка слева + кнопка-шеврон справа */
+  /* L1-head = ссылка слева + шеврон справа */
   .board-l1-head {
     display: flex;
     align-items: center;
@@ -413,29 +383,20 @@ const isSingle = branches.length === 1;
     text-underline-offset: 2px;
   }
 
-  /* Кнопка-шеврон сворачивания */
-  .board-l1-toggle {
-    background: transparent;
-    border: 0;
-    padding: 0.15rem;
-    margin: 0;
+  summary.board-l1-head {
     cursor: pointer;
+    list-style: none;
+  }
+  summary.board-l1-head::-webkit-details-marker {
+    display: none;
+  }
+  .board-l1-head .chevron {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    padding: 4px;
     color: var(--sl-color-gray-3);
     border-radius: 4px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: color 0.15s ease, background 0.15s ease;
-    flex-shrink: 0;
-  }
-  .board-l1-toggle:hover,
-  .board-l1-toggle:focus-visible {
-    color: var(--bc);
-    background: var(--bc-low);
-  }
-  .board-l1-toggle .chevron {
-    width: 16px;
-    height: 16px;
     fill: none;
     stroke: currentColor;
     stroke-width: 2.2;
@@ -443,11 +404,13 @@ const isSingle = branches.length === 1;
     stroke-linejoin: round;
     transition: transform 0.2s ease;
   }
-  .board-l1[data-expanded='false'] .chevron {
-    transform: rotate(-90deg);
+  .chevron:hover,
+  summary:focus-visible .chevron {
+    color: var(--bc);
+    background: var(--bc-low);
   }
-  .board-l1[data-expanded='false'] .board-leaves {
-    display: none;
+  details:not([open]) .chevron {
+    transform: rotate(-90deg);
   }
 
   /* Leaves — компактные чипы под L1 */
