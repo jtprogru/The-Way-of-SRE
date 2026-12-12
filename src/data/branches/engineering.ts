@@ -48,6 +48,7 @@ export const engineering: BranchSource = {
         'Disaster Recovery',
         'Resilience Patterns',
         'Systematic Troubleshooting',
+        'Cognitive Biases in Troubleshooting',
       ],
       leaves: [
         {
@@ -61,7 +62,18 @@ export const engineering: BranchSource = {
         { id: 'capacity-planning', label: 'Capacity Planning', priority: 'mandatory' },
         { id: 'disaster-recovery', label: 'Disaster Recovery', priority: 'mandatory' },
         { id: 'resilience-patterns', label: 'Resilience Patterns', priority: 'mandatory' },
-        { id: 'systematic-troubleshooting', label: 'Systematic Troubleshooting', priority: 'must' },
+        {
+          id: 'systematic-troubleshooting',
+          label: 'Systematic Troubleshooting',
+          priority: 'must',
+          children: [
+            {
+              id: 'cognitive-biases-in-troubleshooting',
+              label: 'Cognitive Biases in Troubleshooting',
+              priority: 'mandatory',
+            },
+          ],
+        },
         { id: 'chaos-engineering', label: 'Chaos Engineering', priority: 'nice' },
       ],
     },
