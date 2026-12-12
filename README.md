@@ -24,7 +24,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./logo/cover-dark.svg">
-    <img src="./logo/cover-light.svg" alt="The Way of SRE — карта компетенций SRE: три ветви (Culture, Engineering, Practices), домены верхнего уровня и число написанных листьев в каждом" width="960">
+    <img src="./logo/cover-dark.svg" alt="The Way of SRE — карта компетенций SRE: три ветви (Culture, Engineering, Practices), домены верхнего уровня и число написанных листьев в каждом" width="960">
   </picture>
 </p>
 
