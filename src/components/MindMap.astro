@@ -322,16 +322,18 @@ const rootChildren = subtree(graph.rootId);
     </ul>
   </details>
 </figure>
+<dialog class="mm-dialog not-content" aria-label="Карта компетенций SRE"></dialog>
 
 <script>
   import { buildMindMap, edgePath, layoutY, viewBoxOf } from '../data/mindmap.ts';
 
   const figure = document.querySelector<HTMLElement>('.mm');
+  const overlay = document.querySelector<HTMLDialogElement>('.mm-dialog');
   const viewport = figure?.querySelector<HTMLElement>('[data-mm="viewport"]');
   const svg = figure?.querySelector<SVGSVGElement>('[data-mm="svg"]');
   const canvas = figure?.querySelector<SVGGElement>('[data-mm="canvas"]');
 
-  if (figure && viewport && svg && canvas) {
+  if (figure && overlay && viewport && svg && canvas) {
     // Тот же граф, что рендерил компонент: пересчёт раскладки при
     // сворачивании идёт по одной формуле с билдом.
     const graph = buildMindMap();
@@ -485,31 +487,16 @@ const rootChildren = subtree(graph.rootId);
       request: figure.requestFullscreen?.bind(figure),
       exit: document.exitFullscreen?.bind(document),
     };
-    let wide = false;
-    // Место, куда карта вернётся из оверлея.
-    //
-    // На время разворота figure переезжает в <body>. Иначе никакого «поверх
-    // страницы» не выходит: Starlight ставит .main-pane isolation: isolate, а
-    // это отдельный контекст наложения — любой z-index внутри него остаётся
-    // под шапкой и сайдбаром. Переезд надёжнее, чем прятать чужие панели по
-    // их классам: те могут поменяться с версией темы.
-    //
-    // Полный экран переезда не требует (top layer и так рисуется поверх
-    // всего), и напрашиваться на него не стоит: перемещение узла в DOM
-    // браузер вправе счесть поводом выйти из полноэкранного режима.
-    const anchor = document.createComment('mind map');
     let scrollY = 0;
 
     const isFullscreen = () => document.fullscreenElement === figure;
 
-    function syncExpanded() {
-      const expanded = wide || isFullscreen();
-      figure!.dataset.expanded = expanded ? 'true' : 'false';
-      // Скролл страницы гасим только под оверлеем: в нативном полном экране
-      // документ и так не виден, а лишний lock пришлось бы снимать по
-      // событию выхода, которое браузер шлёт не всегда предсказуемо.
-      document.documentElement.classList.toggle('mm-locked', wide && !isFullscreen());
+    const syncExpanded = () => {
+      const wide = overlay.open;
+      figure.dataset.expanded = String(wide || isFullscreen());
       if (wideBtn) {
+        // Перемещение полноэкранного узла в DOM прерывает Fullscreen API.
+        wideBtn.hidden = isFullscreen();
         label(wideBtn, wide, wide ? 'Вернуть карту в текст' : 'Развернуть на всю страницу');
       }
       if (fsBtn) {
@@ -519,25 +506,25 @@ const rootChildren = subtree(graph.rootId);
       // Размер холста поменялся — сбрасываем зум, иначе карта остаётся
       // сдвинутой относительно нового вьюпорта. viewBox вписывает её сам.
       requestAnimationFrame(fit);
-    }
+    };
 
-    function setWide(next: boolean) {
-      if (next === wide) return;
-      if (next) {
-        scrollY = window.scrollY;
-        figure!.before(anchor);
-        document.body.appendChild(figure!);
-      } else {
-        anchor.replaceWith(figure!);
-      }
-      wide = next;
+    const openWide = () => {
+      if (overlay.open) return;
+      scrollY = window.scrollY;
+      overlay.append(figure);
+      overlay.showModal();
       syncExpanded();
-      // Возврат карты в поток документа сдвигает страницу — ставим её туда,
-      // где читатель был до разворота.
-      if (!next) window.scrollTo({ top: scrollY });
-    }
+      wideBtn?.focus({ preventScroll: true });
+    };
 
-    wideBtn?.addEventListener('click', () => setWide(!wide));
+    wideBtn?.addEventListener('click', () => overlay.open ? overlay.close() : openWide());
+    overlay.addEventListener('close', () => {
+      // Кнопка вызова переезжает вместе с картой и при этом теряет фокус.
+      overlay.before(figure);
+      syncExpanded();
+      wideBtn?.focus({ preventScroll: true });
+      window.scrollTo({ top: scrollY });
+    });
 
     if (fsBtn && fsApi.request && document.fullscreenEnabled) {
       fsBtn.hidden = false;
@@ -548,19 +535,12 @@ const rootChildren = subtree(graph.rootId);
         } catch {
           // Отказ (iframe без allow="fullscreen", политика браузера) не
           // должен оставлять пользователя ни с чем: разворачиваем оверлеем.
-          setWide(true);
+          openWide();
         }
       });
     }
 
     document.addEventListener('fullscreenchange', syncExpanded);
-
-    // Esc выходит из оверлея. В нативном полном экране его перехватывает
-    // браузер, до нас событие не доходит — и не нужно.
-    document.addEventListener('keydown', (event) => {
-      if (event.key !== 'Escape' || !wide || isFullscreen()) return;
-      setWide(false);
-    });
 
     // Зум по Ctrl/⌘ + колесо. Просто колесо оставляем странице: карта
     // занимает почти весь экран, и перехват прокрутки превращал бы её в
@@ -754,6 +734,9 @@ const rootChildren = subtree(graph.rootId);
       border-color 0.15s ease,
       color 0.15s ease;
   }
+  .mm-btn[hidden] {
+    display: none;
+  }
   .mm-btn:hover,
   .mm-btn:focus-visible {
     background: var(--sl-color-gray-6);
@@ -785,15 +768,22 @@ const rootChildren = subtree(graph.rootId);
   }
 
   /* --- Развёрнутое состояние --- */
-  /*
-   * Оверлей во весь вьюпорт. z-index выше шапки Starlight (--sl-z-index-navbar
-   * = 10) и мобильного меню, иначе поверх карты остаётся висеть хедер.
-   * Фон непрозрачный: в нативном полном экране браузер иначе подложит чёрный.
-   */
+  .mm-dialog {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+  /* В Firefox одного overscroll-behavior на диалоге недостаточно. */
+  :global(html:has(.mm-dialog[open])) {
+    overflow: hidden;
+  }
   .mm[data-expanded='true'] {
-    position: fixed;
-    inset: 0;
-    z-index: 1000;
+    height: 100%;
     margin: 0;
     padding: 0.75rem 1rem 0.9rem;
     background: var(--sl-color-bg);
@@ -819,10 +809,6 @@ const rootChildren = subtree(graph.rootId);
   }
   .mm[data-expanded='true'] .mm-hint-esc {
     display: inline;
-  }
-  :global(html.mm-locked),
-  :global(html.mm-locked body) {
-    overflow: hidden;
   }
 
   /* --- Холст --- */
