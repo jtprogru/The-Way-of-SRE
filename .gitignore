@@ -13,6 +13,8 @@ dist/
 # Build / cache
 node_modules/
 .cache/
+test-results/
+playwright-report/
 
 # Environment
 .env
