@@ -16,6 +16,8 @@ on:
       - 'src/**'
       - 'public/**'
       - 'tools/**'
+      - 'tests/e2e/**'
+      - 'playwright.config.ts'
       # markdownlint и проверка оглавления ходят по всем .md вне src/ и dist/
       - '**/*.md'
       - '.markdownlint-cli2.yaml'
@@ -53,7 +55,7 @@ jobs:
         run: make install
 
       # Одна цель на всю проверку: оглавление README, линт markdown, типы,
-      # сборка, стиль листьев. Что гоняется здесь — гоняется и локально тем же
+      # сборка, стиль листьев, Playwright. Локально всё запускается тем же
       # `make check`, разойтись им негде.
       #
       # Стиль листьев внутри — только детерминированные правила style-guide
@@ -62,3 +64,12 @@ jobs:
       # tools/style/README.md.
       - name: Check
         run: make check
+
+      - name: Playwright traces
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 7

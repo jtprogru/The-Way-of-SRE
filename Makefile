@@ -15,7 +15,7 @@ LEAF ?=
 BUN_INSTALL_FLAGS := $(if $(CI),--frozen-lockfile,)
 
 .DEFAULT_GOAL := help
-.PHONY: help install dev build preview typecheck toc toc-check cover cover-check lint style style-ci data-check link-check check clean
+.PHONY: help install dev build preview typecheck toc toc-check cover cover-check lint style style-ci data-check link-check e2e check clean
 
 # Порядок целей в check значим: типы раньше сборки, дешёвое раньше дорогого.
 .NOTPARALLEL:
@@ -96,7 +96,11 @@ style: ## Стиль-чек листьев; LEAF=<файл.md> — по одно
 style-ci: ## Стиль-чек: только детерминированные правила, ненулевой код при нарушении
 	@$(PYTHON) tools/style/scan_leaf.py --all --ci
 
-check: toc-check cover-check lint typecheck data-check build link-check style-ci ## Всё, что гоняет CI на PR
+e2e: build ## Проверить сайт в Chromium, Firefox и WebKit
+	./node_modules/.bin/playwright install --only-shell $(if $(CI),--with-deps,) chromium firefox webkit
+	./node_modules/.bin/playwright test
+
+check: toc-check cover-check lint typecheck data-check build link-check style-ci e2e ## Всё, что гоняет CI на PR
 
 clean: ## Убрать сборку и кеши
-	rm -rf dist .astro
+	rm -rf dist .astro test-results
