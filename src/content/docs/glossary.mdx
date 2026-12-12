@@ -164,6 +164,20 @@ Operations через chat-интерфейс с встроенным audit trai
 
 *Категория A* — пишется латиницей без склонения; состояния называются по-русски: замкнут, разомкнут, полуоткрыт. См. [`Resilience Patterns`](/The-Way-of-SRE/engineering/resilience-patterns/), [`Service Mesh`](/The-Way-of-SRE/engineering/service-mesh/). Источник: Michael Nygard, *Release It!*; Martin Fowler, [CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) (2014).
 
+### cognitive bias
+
+Когнитивное искажение (*cognitive bias*) — систематический перекос в том, как мы отбираем и оцениваем сведения. Примеры из диагностики:
+
+- **Эффект якоря** (*anchoring bias*) — первая версия сохраняет слишком большой вес даже после появления новых данных.
+- **Склонность к подтверждению** (*confirmation bias*) — ищем доводы за свою версию и пропускаем свидетельства против неё.
+- **Эвристика доступности** (*availability heuristic*) — судим о частоте сбоя по тому, как легко вспомнить похожий случай. Это подводит, когда яркий инцидент кажется типичным.
+- **Влияние авторитета** (*authority bias*) — придаём версии лишний вес из-за должности того, кто её предложил.
+- **Ловушка невозвратных затрат** (*sunk cost fallacy*) — продолжаем проверку из-за уже потраченного времени, хотя следующая проверка другой версии даст больше сведений.
+- **Преждевременный вывод** (*premature closure*) — прекращаем поиск, приняв правдоподобное объяснение без достаточной проверки.
+- **Взгляд задним числом** (*hindsight bias*) — зная исход, переоцениваем, насколько легко было его предвидеть.
+
+*Категория C* — при первом упоминании даём и английское название. См. [`Cognitive Biases in Troubleshooting`](/The-Way-of-SRE/engineering/cognitive-biases-in-troubleshooting/), [`Postmortem Culture`](/The-Way-of-SRE/culture/postmortem-culture/). Определения в словаре APA: [confirmation bias](https://dictionary.apa.org/confirmation-bias), [hindsight bias](https://dictionary.apa.org/hindsight-bias).
+
 ### cognitive load
 
 Объём знаний и контекста, который команда удерживает «в голове», чтобы продолжать работать с системой. Skelton/Pais выделяют три типа (intrinsic, extraneous, germane); рабочая SRE-эвристика — «сколько сервисов и технологий держит команда без потери качества». Превышение → degraded incident response, устаревающие runbook'и, on-call lottery. Решается либо split на меньшие team boundaries, либо инвестицией в платформу, которая снимает extraneous load. Во втором издании книги когнитивная нагрузка поднята до уровня принципа проектирования организации, а не одного из соображений.
@@ -267,6 +281,12 @@ Dynamic Application Security Testing — поиск уязвимостей в **
 Работа с документацией теми же средствами, что и с кодом: исходные файлы в системе контроля версий, обсуждение изменений в PR, автоматические проверки. Для ADR это позволяет от версии сервиса перейти к решениям, действовавшим в тот момент.
 
 *Категория A*. См. [`Architecture Decision Records`](/The-Way-of-SRE/practices/architecture-decision-records/).
+
+### dogfooding
+
+Команда сама пользуется своим продуктом для решения рабочих задач. Например, инженеры *SRE* выступают и в роли дежурных, которые поддерживают сервис, и в роли его пользователей.
+
+*Категория A* — пишется латиницей без склонения. См. [`Dev Team Partnership`](/The-Way-of-SRE/culture/dev-team-partnership/).
 
 ### DORA
 

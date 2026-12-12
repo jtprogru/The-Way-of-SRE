@@ -24,7 +24,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./logo/cover-dark.svg">
-    <img src="./logo/cover-light.svg" alt="The Way of SRE — карта компетенций SRE: три ветви (Culture, Engineering, Practices), домены верхнего уровня и число написанных листьев в каждом" width="960">
+    <img src="./logo/cover-dark.svg" alt="The Way of SRE — карта компетенций SRE: три ветви (Culture, Engineering, Practices), домены верхнего уровня и число написанных листьев в каждом" width="960">
   </picture>
 </p>
 
@@ -45,7 +45,7 @@
 Полная интерактивная карта с листьями (конкретные умения, материалы, best practices) живёт на сайте: <https://jtprogru.github.io/The-Way-of-SRE/>. Карта делится на три ветви:
 
 - **[SRE Culture](https://jtprogru.github.io/The-Way-of-SRE/culture/)** — нормы, отношения, обмен опытом. Главный объект — люди и нормы. **16 листьев** на полной глубине.
-- **[SRE Engineering](https://jtprogru.github.io/The-Way-of-SRE/engineering/)** — технические компетенции и стек. Главный объект — системы. **34 листа** на полной глубине.
+- **[SRE Engineering](https://jtprogru.github.io/The-Way-of-SRE/engineering/)** — технические компетенции и стек. Главный объект — системы. **36 листьев** на полной глубине.
 - **[SRE Practices](https://jtprogru.github.io/The-Way-of-SRE/practices/)** — операционные процессы и ритуалы. Главный объект — процесс. **29 листьев** на полной глубине.
 
 Всё дерево целиком, от корня до подлистов, — на странице [Mind map](https://jtprogru.github.io/The-Way-of-SRE/mindmap/): двусторонняя карта с зумом, фильтром по приоритету и сворачиванием веток.
