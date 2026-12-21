@@ -122,6 +122,7 @@
 | golden path | типовой путь (golden path) | golden path |
 | known error | известная ошибка (known error) | known error или известная ошибка — по контексту |
 | workaround | обходное решение (workaround) | обходное решение |
+| policy as code | политика как код (policy as code) | политика, правило |
 | error budget policy | политика бюджета ошибок (error budget policy) | политика бюджета |
 | histogram | гистограмма (histogram) | гистограмма |
 | label (в метриках) | метка (label) | метка |

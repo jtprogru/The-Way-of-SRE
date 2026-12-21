@@ -153,10 +153,12 @@ export const engineering: BranchSource = {
       l2: [
         'Infrastructure as Code',
         'GitOps',
+        'Policy as Code',
       ],
       leaves: [
         { id: 'infrastructure-as-code', label: 'Infrastructure as Code', priority: 'mandatory' },
         { id: 'gitops', label: 'GitOps', priority: 'nice' },
+        { id: 'policy-as-code', label: 'Policy as Code', priority: 'mandatory' },
       ],
     },
     {

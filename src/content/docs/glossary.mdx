@@ -606,6 +606,12 @@ Observe, Orient, Decide, Act — наблюдение, ориентация, р�
 
 *Категория A*. См. [`Playbooks`](/The-Way-of-SRE/culture/playbooks/), [`Runbooks`](/The-Way-of-SRE/culture/runbooks/), [`Incident Response`](/The-Way-of-SRE/practices/incident-response/).
 
+### policy as code
+
+Политика как код: команда записывает правило в исполняемой форме и автоматически проверяет по нему изменения. Такое правило можно хранить в системе контроля версий и тестировать как обычный код. Правило определяет, что допустимо; в месте проверки задают реакцию на нарушение: например, показать автору предупреждение или отклонить изменение.
+
+*Категория C* — «политика как код (policy as code)» при первом упоминании. См. [`Policy as Code`](/The-Way-of-SRE/engineering/policy-as-code/).
+
 ### postmortem
 
 <a id="pir"></a>
@@ -892,4 +898,4 @@ Threat modeling framework (Microsoft): **S**poofing, **T**ampering, **R**epudiat
 
 Этот глоссарий — публичный артефакт. Рабочие правила того, как **переводить** термины и какие графические нормы применять, живут в `inventory/terminology.md` репозитория (внутренний документ контрибутора). Если в глоссарии и в `terminology.md` обнаружится расхождение — глоссарий ближе к читателю, исправляется в обе стороны через PR.
 
-Глоссарий пополняется по мере роста проекта. Список того, что **ещё не добавлено** и стоит в очереди: `MITRE ATT&CK`, `PASTA`, `OCTAVE`, `LINDDUN`, `VAST`, `Sigstore`, `ReBAC` / Zanzibar, `JIT access`, `PAM`, `FIDO2` / `WebAuthn`, `ISO 27001`, `PCI-DSS`, `HIPAA`, `GDPR`, `FedRAMP`, `Hubot`, `Taskfile`, `Backstage`, `backpressure`, `load shedding`, `health gate`, `blue-green deployment`, `dark launch`, `shadow traffic`, `pull-based` / `push-based` модели, `dashboard`, `pipeline`, `stakeholder`, `escalation path`, `outage`, `wheel of misfortune`, `tabletop exercise`, `game day`, `engagement contract`, `embedded SRE` / `consulting SRE` / `platform SRE`, `policy as code`, `OPA`. PR с добавлениями приветствуется.
+Глоссарий пополняется по мере роста проекта. Список того, что **ещё не добавлено** и стоит в очереди: `MITRE ATT&CK`, `PASTA`, `OCTAVE`, `LINDDUN`, `VAST`, `Sigstore`, `ReBAC` / Zanzibar, `JIT access`, `PAM`, `FIDO2` / `WebAuthn`, `ISO 27001`, `PCI-DSS`, `HIPAA`, `GDPR`, `FedRAMP`, `Hubot`, `Taskfile`, `Backstage`, `backpressure`, `load shedding`, `health gate`, `blue-green deployment`, `dark launch`, `shadow traffic`, `pull-based` / `push-based` модели, `dashboard`, `pipeline`, `stakeholder`, `escalation path`, `outage`, `wheel of misfortune`, `tabletop exercise`, `game day`, `engagement contract`, `embedded SRE` / `consulting SRE` / `platform SRE`, `OPA`. PR с добавлениями приветствуется.
