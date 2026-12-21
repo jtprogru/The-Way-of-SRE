@@ -70,6 +70,7 @@ status: draft
 
 ## Связанные листья
 
+- **[Policy as Code](/The-Way-of-SRE/engineering/policy-as-code/)** — проверяет манифест до слияния PR и запрос на изменение в самом кластере. Успешная синхронизация не заменяет эти проверки.
 - **[Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/)** — там код описывает инфраструктуру, здесь git плюс непрерывное сведение. Одно работает без другого, на практике идут вместе.
 - **[Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/)** — canary, blue-green, feature flags. Argo Rollouts (с Argo CD) и Flagger (с Flux) — основные инструменты, которые работают внутри самого потока git.
 - **[Secrets Management](/The-Way-of-SRE/practices/secrets-management/)** — секреты в этом потоке: никогда открытым текстом, всегда через Sealed Secrets, External Secrets или SOPS.
@@ -82,5 +83,4 @@ status: draft
 
 - **App of Apps Pattern** *(TBD)* — подтема Argo CD: один корневой `Application` управляет остальными; чем это отличается от `ApplicationSet` и что чем оплачивается.
 - **GitOps на много кластеров** *(TBD)* — «центр — спицы», раздача по целям, федерация; актуально примерно от пяти кластеров.
-- **Policy as Code в GitOps** *(TBD)* — Kyverno, OPA, плагины Argo CD; соседняя практика, здесь она упомянута, а отдельным листом ещё не написана.
 - **Политика реакции на дрейф** — самовосстановление, ручная синхронизация или только алерт; у каждого варианта своя цена. Автоматическое восстановление прячет причину в момент инцидента, ручное — тормозит возврат сервиса.

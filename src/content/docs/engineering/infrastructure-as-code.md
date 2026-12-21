@@ -70,6 +70,7 @@ status: draft
 
 ## Связанные листья
 
+- **[Policy as Code](/The-Way-of-SRE/engineering/policy-as-code/)** — проверяет, допустим ли результат изменения, прежде чем план применят.
 - **[GitOps](/The-Way-of-SRE/engineering/gitops/)** — там контроллер сам подтягивает изменения, здесь их применяет конвейер. Соседняя практика внутри того же L1 `Configuration Management`.
 - **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — владелец сервиса владеет и его инфраструктурным кодом; каталог связывает сервис с местом, где этот код лежит.
 - **[Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/)** — изменения инфраструктуры сами просятся выкатываться постепенно, особенно если это выкатки в k8s, сетевые политики или права.
@@ -81,7 +82,6 @@ status: draft
 
 ## Открытые вопросы
 
-- **Policy as Code** *(TBD)* — OPA, Conftest, Sentinel: самостоятельная практика на стыке `Configuration Management` и `Information Security`.
 - **Secrets Management** *(TBD)* — Vault, Secrets Manager, Sealed Secrets: отдельная подтема на стыке с безопасностью.
 - **Инфраструктурный код для нескольких облаков** — когда мультиоблако вообще оправдано и чем оплачивается уход от привязки к одному поставщику.
 
