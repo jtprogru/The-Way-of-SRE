@@ -86,7 +86,7 @@ Problem Tracking — учёт таких отказов отдельными з�
 - **[Runbooks](/The-Way-of-SRE/culture/runbooks/)** — обходное решение известной ошибки живёт в *runbook*, запись о проблеме на него ссылается.
 - **[Toil Tracking](/The-Way-of-SRE/engineering/toil-tracking/)** — обходное решение, которое дежурный выполняет руками каждую неделю, — это *toil* с известным источником.
 - **[SLO / Budget Review](/The-Way-of-SRE/culture/slo-budget-review/)** — там видно, какая доля бюджета ошибок ушла на одну проблему, и там же её ставят в план.
-- **Trend Analysis** *(TBD)* — поиск серий по всему потоку инцидентов; в этом листе серия уже найдена.
+- **[Trend Analysis](/The-Way-of-SRE/practices/trend-analysis/)** — поиск серий по всему потоку инцидентов; в этом листе серия уже найдена.
 
 ## Открытые вопросы
 
