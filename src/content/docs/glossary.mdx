@@ -636,6 +636,12 @@ Observe, Orient, Decide, Act — наблюдение, ориентация, р�
 
 См. [least privilege](#least-privilege).
 
+### priority
+
+Приоритет задачи определяет, какую работу взять первой. После инцидента он зависит от того, чем грозит отсрочка исправления. У задач из одного разбора приоритеты могут различаться.
+
+*Категория B* — «приоритет задачи». См. [`Severity vs Priority в трекерах`](/The-Way-of-SRE/practices/severity-vs-priority/), [`Action Items Tracking`](/The-Way-of-SRE/practices/action-items-tracking/).
+
 ### problem
 
 Причина или условие, общее для нескольких инцидентов. Инцидент — то, что сломалось сейчас; проблема — то, из-за чего оно продолжает ломаться. У записи о проблеме свой владелец и свой жизненный цикл, а закрывают её, когда инциденты перестали приходить: выкаченного исправления для этого мало.
@@ -669,6 +675,12 @@ Role-Based Access Control — модель авторизации, в котор
 Метод первого прохода для сервиса: **Rate** (rps), **Errors** (доля сбоев), **Duration** (распределение latency, обычно через гистограмму с percentile'ями). Application-уровневый аналог [USE](#use-method); вместе с [Four Golden Signals](#four-golden-signals) формирует базовый набор сервисных метрик. Предложен Tom Wilkie (Weaveworks).
 
 *Категория A*. См. [`Systematic Troubleshooting`](/The-Way-of-SRE/engineering/systematic-troubleshooting/), [`SLI-based Alerting`](/The-Way-of-SRE/engineering/sli-based-alerting/). Источник: Tom Wilkie, *The RED Method* (Weaveworks, 2018).
+
+### residual risk
+
+Риск, который остаётся после принятых мер. Например, перезапуск вернул сервис в работу, но клиент по-прежнему читает пароль только при старте. После следующей смены пароля он рискует снова потерять доступ к очереди.
+
+*Категория B* — «остаточный риск». См. [`Severity vs Priority в трекерах`](/The-Way-of-SRE/practices/severity-vs-priority/).
 
 ### retry budget
 
@@ -738,7 +750,7 @@ Software Composition Analysis — анализ сторонних dependencies �
 
 Классификация серьёзности инцидента — `SEV0..SEV3` (или эквивалент). Выводится из `impact × scope`; определяет response intensity, audience для customer comms, требования к постмортему. Severity не статична: upgrade/downgrade в ходе инцидента — нормально.
 
-*Категория A*. См. [`Severity Classification`](/The-Way-of-SRE/practices/severity-classification/).
+*Категория A*. См. [`Severity Classification`](/The-Way-of-SRE/practices/severity-classification/), [`Severity vs Priority в трекерах`](/The-Way-of-SRE/practices/severity-vs-priority/).
 
 ### shared responsibility model
 

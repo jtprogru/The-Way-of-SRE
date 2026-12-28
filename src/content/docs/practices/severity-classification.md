@@ -80,14 +80,11 @@ Severity считается по impact и scope, а не по громкост�
 - **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — скорость сжигания бюджета питает решение об уровне.
 - **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — эскалация идёт по цепочке владения сервисом.
 - **[War Room Patterns](/The-Way-of-SRE/practices/war-room-patterns/)** — SEV0 и выше требуют структурированного war room.
+- **[Severity vs Priority в трекерах](/The-Way-of-SRE/practices/severity-vs-priority/)** — почему из одного `SEV2` могут получиться задачи и с `P0`, и с `P2`.
 - **[Action Items Tracking](/The-Way-of-SRE/practices/action-items-tracking/)** — уровень определяет, нужен ли формальный разбор задач по итогам: для SEV0 и SEV1 обязателен, для SEV3 нет.
 - **[ChatOps](/The-Way-of-SRE/engineering/chatops/)** — объявление инцидента слэш-командой (`/incident sev1 <описание>`) — каноническая команда ChatOps; по уровню сообщение уходит в разные каналы и разным группам дежурных.
 - **[Status Page Management](/The-Way-of-SRE/practices/status-page-management/)** — соответствие между внутренним уровнем и публичным статусом компонента (`operational / degraded / partial outage / major outage`) задаётся формально, а не «по ощущениям».
 
 ## Открытые вопросы
-
-Customer Communications, War Room Patterns и Status Page Management разъехались отсюда в отдельные листья и слинкованы выше.
-
-- **Severity vs Priority в трекерах** *(TBD)* — как соотносятся тяжесть в момент инцидента и приоритет задачи в бэклоге, куда уезжает follow-up.
 
 Чего у меня нет — критерия, сколько уровней держать в шкале. Число уровней остаётся решением компании, а не универсальным стандартом, и формулировка честная, но выбирать-то всё равно приходится наугад.

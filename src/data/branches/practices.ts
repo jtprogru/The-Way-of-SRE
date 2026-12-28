@@ -19,6 +19,7 @@ export const practices: BranchSource = {
       l2: [
         'Incident Response',
         'Severity Classification',
+        'Severity vs Priority в трекерах',
         'Escalation Paths',
         'War Room Patterns',
         'On-Call Rotation',
@@ -36,7 +37,14 @@ export const practices: BranchSource = {
           ],
         },
         { id: 'on-call-rotation', label: 'On-Call Rotation', priority: 'must' },
-        { id: 'severity-classification', label: 'Severity Classification', priority: 'mandatory' },
+        {
+          id: 'severity-classification',
+          label: 'Severity Classification',
+          priority: 'mandatory',
+          children: [
+            { id: 'severity-vs-priority', label: 'Severity vs Priority в трекерах', priority: 'mandatory' },
+          ],
+        },
         {
           id: 'customer-communications',
           label: 'Customer Communications',
