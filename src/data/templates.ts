@@ -71,7 +71,7 @@ export const templates: TemplateEntry[] = [
     id: 'incident-postmortem',
     label: 'Постмортем',
     gist: 'Документ разбора инцидента: хронология на фактах, факторы вклада вместо корневой причины, action items с владельцем, сроком и критерием готовности.',
-    leaves: ['blameless-postmortem'],
+    leaves: ['blameless-postmortem', 'severity-vs-priority'],
   },
   {
     id: 'adr',
