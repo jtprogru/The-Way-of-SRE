@@ -850,6 +850,12 @@ Threat modeling framework (Microsoft): **S**poofing, **T**ampering, **R**epudiat
 
 *Категория C* — «трейс (trace)» и «спан (span)» при первом упоминании, дальше кириллицей. См. [`Distributed Tracing`](/The-Way-of-SRE/engineering/distributed-tracing/), [`Telemetry Economics`](/The-Way-of-SRE/engineering/telemetry-economics/). Источник: OpenTelemetry, [Traces](https://opentelemetry.io/docs/concepts/signals/traces/).
 
+### trend analysis
+
+Анализ тенденций — поиск повторяющихся отказов в журнале инцидентов и сравнение их частоты и последствий за разные периоды. Один сбой может вызвать несколько оповещений, поэтому число оповещений и число инцидентов считают отдельно.
+
+*Категория B* — «анализ тенденций». См. [`Trend Analysis`](/The-Way-of-SRE/practices/trend-analysis/).
+
 ### trust boundary
 
 Граница, при пересечении которой меняется уровень доверия (network zone, deployment unit, role). На threat model рисуются явно — потому что именно на boundary threats умножаются.
