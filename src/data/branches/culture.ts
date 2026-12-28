@@ -41,6 +41,7 @@ export const culture: BranchSource = {
         'Game Day / Chaos Drills',
         'Postmortem Culture',
         'Communities of Practice',
+        'Enabling Teams',
         'Incident Response Training',
         'Mentorship Culture',
         'Knowledge Sharing',
@@ -49,6 +50,7 @@ export const culture: BranchSource = {
         { id: 'postmortem-culture', label: 'Postmortem Culture', priority: 'must' },
         { id: 'game-day', label: 'Game Day / Chaos Drills', priority: 'must' },
         { id: 'communities-of-practice', label: 'Communities of Practice', priority: 'nice' },
+        { id: 'enabling-teams', label: 'Enabling Teams', priority: 'nice' },
       ],
     },
     {
