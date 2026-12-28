@@ -98,9 +98,9 @@ Architecture Decision Record — фиксация технического ре�
 
 ### burn rate
 
-Скорость, с которой сервис сжигает [error budget](#error-budget). При burn rate `14.4×` тридцатидневный бюджет исчерпан за 50 часов. Используется как input для multi-window multi-burn-rate alerting.
+Безразмерный множитель: доля ошибок за выбранное окно, делённая на допустимую по [SLO](#slo). При равномерном трафике и постоянном *burn rate* `14.4×` за 50 часов сервис израсходует весь [бюджет ошибок](#error-budget) на 30 дней.
 
-*Категория A*. См. [`SLI-based Alerting`](/The-Way-of-SRE/engineering/sli-based-alerting/), [`SLO / Budget Review`](/The-Way-of-SRE/culture/slo-budget-review/). Источник: Beyer et al., *SRE Workbook*, гл. 5.
+*Категория A*. См. <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/engineering/error-budget-burn-rate/`}><code>Error Budget Burn Rate</code></a>, [`SLI-based Alerting`](/The-Way-of-SRE/engineering/sli-based-alerting/), [`SLO / Budget Review`](/The-Way-of-SRE/culture/slo-budget-review/). Источник: Beyer et al., *SRE Workbook*, гл. 5.
 
 ## C
 

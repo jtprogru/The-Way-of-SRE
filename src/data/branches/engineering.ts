@@ -21,6 +21,7 @@ export const engineering: BranchSource = {
         'Logging',
         'Distributed Tracing',
         'SLI-based Alerting',
+        'Error Budget Burn Rate',
         'Symptom vs Cause Alerting',
         'Alert Fatigue Management',
         'End-User Monitoring',
@@ -30,7 +31,14 @@ export const engineering: BranchSource = {
         { id: 'metrics', label: 'Metrics', priority: 'must' },
         { id: 'logging', label: 'Logging', priority: 'must' },
         { id: 'distributed-tracing', label: 'Distributed Tracing', priority: 'mandatory' },
-        { id: 'sli-based-alerting', label: 'SLI-based Alerting', priority: 'must' },
+        {
+          id: 'sli-based-alerting',
+          label: 'SLI-based Alerting',
+          priority: 'must',
+          children: [
+            { id: 'error-budget-burn-rate', label: 'Error Budget Burn Rate', priority: 'mandatory' },
+          ],
+        },
         { id: 'symptom-vs-cause-alerting', label: 'Symptom vs Cause Alerting', priority: 'mandatory' },
         { id: 'alert-fatigue-management', label: 'Alert Fatigue Management', priority: 'mandatory' },
         { id: 'telemetry-economics', label: 'Telemetry Economics', priority: 'mandatory' },
