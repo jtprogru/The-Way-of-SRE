@@ -119,6 +119,7 @@
 | tabletop exercise | штабная игра (tabletop exercise) | штабная игра |
 | game day | учения (game day) | game day — устоялось |
 | service ownership | владение сервисом (service ownership) | владение сервисом |
+| enabling team | команда развития практик (enabling team) | команда развития практик или эксперты |
 | career ladder | карьерная лестница (career ladder) | карьерная лестница |
 | golden path | типовой путь (golden path) | golden path |
 | known error | известная ошибка (known error) | known error или известная ошибка — по контексту |
