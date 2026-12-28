@@ -25,6 +25,7 @@ export const engineering: BranchSource = {
         'Symptom vs Cause Alerting',
         'Alert Fatigue Management',
         'End-User Monitoring',
+        'Synthetic Monitoring',
         'Telemetry Economics',
       ],
       leaves: [
@@ -41,6 +42,7 @@ export const engineering: BranchSource = {
         },
         { id: 'symptom-vs-cause-alerting', label: 'Symptom vs Cause Alerting', priority: 'mandatory' },
         { id: 'alert-fatigue-management', label: 'Alert Fatigue Management', priority: 'mandatory' },
+        { id: 'synthetic-monitoring', label: 'Synthetic Monitoring', priority: 'mandatory' },
         { id: 'telemetry-economics', label: 'Telemetry Economics', priority: 'mandatory' },
       ],
     },
