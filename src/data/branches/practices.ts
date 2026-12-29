@@ -73,6 +73,7 @@ export const practices: BranchSource = {
         { id: 'action-items-tracking', label: 'Action Items Tracking', priority: 'mandatory' },
         { id: 'problem-tracking', label: 'Problem Tracking', priority: 'must' },
         { id: 'trend-analysis', label: 'Trend Analysis', priority: 'mandatory' },
+        { id: 'preventive-measures', label: 'Preventive Measures', priority: 'mandatory' },
       ],
     },
     {

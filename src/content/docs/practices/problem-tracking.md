@@ -99,6 +99,7 @@ status: draft
 - **[Toil Tracking](/The-Way-of-SRE/engineering/toil-tracking/)** — обходное решение, которое дежурный выполняет руками каждую неделю, — это *toil* с известным источником.
 - **[SLO / Budget Review](/The-Way-of-SRE/culture/slo-budget-review/)** — там видно, какая доля бюджета ошибок ушла на одну проблему, и там же её ставят в план.
 - **[Trend Analysis](/The-Way-of-SRE/practices/trend-analysis/)** — как по журналам выкаток и дежурств найти условия отказа и проверить, где ещё он возможен.
+- **[Preventive Measures](/The-Way-of-SRE/practices/preventive-measures/)** — как выбрать защиту и что приложить к записи о проблеме в подтверждение того, что она сработала.
 
 ## Открытые вопросы
 
