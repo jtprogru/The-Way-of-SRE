@@ -124,6 +124,7 @@ status: draft
 - **[Capacity Planning](/The-Way-of-SRE/engineering/capacity-planning/)** — как по изменившемуся профилю нагрузки оценить запас ресурсов и срок, к которому их придётся добавить.
 - **[Postmortem Database](/The-Way-of-SRE/culture/postmortem-database/)** — в архиве можно проверить детали крупных сбоев. Мелкие придётся искать в журнале дежурств.
 - **[Problem Tracking](/The-Way-of-SRE/practices/problem-tracking/)** — как записать условия отказа и проверить исправление, даже если в продакшене ещё ничего не сломалось.
+- **[Preventive Measures](/The-Way-of-SRE/practices/preventive-measures/)** — продолжение истории с чеками. Где менять код, а где достаточно изменить порядок смены пароля.
 - **[MTTR Optimization](/The-Way-of-SRE/practices/mttr-optimization/)** — почему по изменению среднего времени восстановления трудно судить о всей серии.
 - **[SLO / Budget Review](/The-Way-of-SRE/culture/slo-budget-review/)** — место, где можно показать, сколько бюджета ошибок ушло на повторные отказы, и договориться о времени на исправление.
 
