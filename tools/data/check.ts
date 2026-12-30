@@ -175,7 +175,7 @@ for (const template of templates) {
 // документ разобран, на страницу перечня. link-check ходит по dist/ и этих
 // файлов не видит, поэтому адрес сверяется здесь — за ним должна стоять
 // страница в src/content/docs.
-const SITE_LINK = /https:\/\/jtprogru\.github\.io\/The-Way-of-SRE\/([^\s)"'<>#?]*)/g;
+const SITE_LINK = /https:\/\/sre\.jtprog\.ru\/([^\s)"'<>#?]*)/g;
 for (const file of globSync('*.md', { cwd: `${REPO}/templates` })) {
   const id = file.replace(/\.md$/, '');
   if (file !== 'README.md' && !templateIds.has(id)) {

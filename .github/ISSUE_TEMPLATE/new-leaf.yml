@@ -5,7 +5,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Лист — конкретная практика внутри домена, а не сам домен: `Incident Management` — это L1, а `Blameless Postmortem` — лист. Перед тем как заполнять, сверь идею с [Методологией](https://jtprogru.github.io/The-Way-of-SRE/methodology/) и обсуди её в [Discussions](https://github.com/jtprogru/The-Way-of-SRE/discussions/categories/ideas) или в [чате](https://t.me/+BPP6mMOs34s2Yzcy): чаще всего практика уже описана на карте под другим именем.
+        Лист — конкретная практика внутри домена, а не сам домен: `Incident Management` — это L1, а `Blameless Postmortem` — лист. Перед тем как заполнять, сверь идею с [Методологией](https://sre.jtprog.ru/methodology/) и обсуди её в [Discussions](https://github.com/jtprogru/The-Way-of-SRE/discussions/categories/ideas) или в [чате](https://t.me/+BPP6mMOs34s2Yzcy): чаще всего практика уже описана на карте под другим именем.
 
   - type: input
     id: name

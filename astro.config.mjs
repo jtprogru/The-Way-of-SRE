@@ -13,11 +13,6 @@ import { leavesOf, roadmap } from './src/data/roadmap';
 //
 // Карта собирается из данных, руками не перечисляется: появился лист —
 // редирект ему не нужен, исчез старый адрес — исчезнет и запись.
-//
-// База в ключ подставляется сама, а в назначение — нет: без BASE редирект
-// уводит на jtprogru.github.io/culture/... мимо проекта. Поэтому она здесь
-// константой и используется в обоих местах.
-const BASE = '/The-Way-of-SRE';
 
 // Переименованные листья: прежнее имя → нынешний id. Из данных это не выводится
 // — после переименования в roadmap.ts старого имени уже нет, а адрес с ним
@@ -31,23 +26,22 @@ const renamedLeaves = [
 
 const legacyRedirects = Object.fromEntries([
   ...roadmap.branches.flatMap((branch) => [
-    [`/sre-${branch.id}`, `${BASE}${branch.href}`],
-    ...branch.l1.map((l1) => [`/sre-${branch.id}/${l1.id}`, `${BASE}${branch.href}${l1.id}/`]),
+    [`/sre-${branch.id}`, branch.href],
+    ...branch.l1.map((l1) => [`/sre-${branch.id}/${l1.id}`, `${branch.href}${l1.id}/`]),
     ...branch.l1.flatMap((l1) =>
-      leavesOf(l1).map((leaf) => [`/leaves/${branch.id}/${leaf.id}`, `${BASE}${leaf.href}`]),
+      leavesOf(l1).map((leaf) => [`/leaves/${branch.id}/${leaf.id}`, leaf.href]),
     ),
   ]),
   ...renamedLeaves.flatMap(({ branch, from, to }) => [
-    [`/${branch}/${from}`, `${BASE}/${branch}/${to}/`],
-    [`/leaves/${branch}/${from}`, `${BASE}/${branch}/${to}/`],
+    [`/${branch}/${from}`, `/${branch}/${to}/`],
+    [`/leaves/${branch}/${from}`, `/${branch}/${to}/`],
   ]),
 ]);
 
 // Production config: The Way of SRE roadmap site.
 // Деплой автоматический через .github/workflows/deploy-site.yml на push в main.
 export default defineConfig({
-  site: 'https://jtprogru.github.io',
-  base: BASE,
+  site: 'https://sre.jtprog.ru',
   redirects: legacyRedirects,
   integrations: [
     starlight({

@@ -5,7 +5,7 @@ sfia: [3, 4, 5, 6]
 status: draft
 ---
 
-«Всё SEV1, потому что страшно» — антипаттерн, который я регулярно вижу в командах без чёткой матрицы [severity](/The-Way-of-SRE/glossary/#severity). Уровни инфлируют: когда критично всё, критичного нет; команда выгорает, клиенты получают паникёрские письма не по делу, а поднятое среди ночи руководство тратит внимание впустую. Severity Classification — это **рамка по критериям**: что пострадало и насколько широко, даёт уровень от SEV0 до SEV3, а уровень определяет, кого будить, кого подключать, с каким ритмом писать клиентам и какой разбор потом требуется. Третий лист под L1 `Incident Management` (рядом с [Incident Response](/The-Way-of-SRE/practices/incident-response/) и [On-Call Rotation](/The-Way-of-SRE/practices/on-call-rotation/)).
+«Всё SEV1, потому что страшно» — антипаттерн, который я регулярно вижу в командах без чёткой матрицы [severity](/glossary/#severity). Уровни инфлируют: когда критично всё, критичного нет; команда выгорает, клиенты получают паникёрские письма не по делу, а поднятое среди ночи руководство тратит внимание впустую. Severity Classification — это **рамка по критериям**: что пострадало и насколько широко, даёт уровень от SEV0 до SEV3, а уровень определяет, кого будить, кого подключать, с каким ритмом писать клиентам и какой разбор потом требуется. Третий лист под L1 `Incident Management` (рядом с [Incident Response](/practices/incident-response/) и [On-Call Rotation](/practices/on-call-rotation/)).
 
 ## Что должен уметь
 
@@ -72,18 +72,18 @@ Severity считается по impact и scope, а не по громкост�
 
 ## Связанные листья
 
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — уровень определяет интенсивность реакции: собирать ли war room, с каким ритмом писать сводки, нужен ли постмортем.
-- **[On-Call Rotation](/The-Way-of-SRE/practices/on-call-rotation/)** — пути эскалации переплетены со структурой ротации.
-- **[Blameless Postmortem](/The-Way-of-SRE/practices/blameless-postmortem/)** — требования к разбору зависят от уровня: у SEV0 постмортем обязателен, с публичной хронологией и ревью на уровне руководства, у SEV3 он необязателен или облегчённый.
-- **[Customer Communications](/The-Way-of-SRE/practices/customer-communications/)** — уровень определяет и аудиторию, и ритм внешних сообщений.
-- **[Runbooks](/The-Way-of-SRE/culture/runbooks/)** — матрица уровней входит в структуру runbook; пути эскалации записаны там же.
-- **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — скорость сжигания бюджета питает решение об уровне.
-- **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — эскалация идёт по цепочке владения сервисом.
-- **[War Room Patterns](/The-Way-of-SRE/practices/war-room-patterns/)** — SEV0 и выше требуют структурированного war room.
-- **[Severity vs Priority в трекерах](/The-Way-of-SRE/practices/severity-vs-priority/)** — почему из одного `SEV2` могут получиться задачи и с `P0`, и с `P2`.
-- **[Action Items Tracking](/The-Way-of-SRE/practices/action-items-tracking/)** — уровень определяет, нужен ли формальный разбор задач по итогам: для SEV0 и SEV1 обязателен, для SEV3 нет.
-- **[ChatOps](/The-Way-of-SRE/engineering/chatops/)** — объявление инцидента слэш-командой (`/incident sev1 <описание>`) — каноническая команда ChatOps; по уровню сообщение уходит в разные каналы и разным группам дежурных.
-- **[Status Page Management](/The-Way-of-SRE/practices/status-page-management/)** — соответствие между внутренним уровнем и публичным статусом компонента (`operational / degraded / partial outage / major outage`) задаётся формально, а не «по ощущениям».
+- **[Incident Response](/practices/incident-response/)** — уровень определяет интенсивность реакции: собирать ли war room, с каким ритмом писать сводки, нужен ли постмортем.
+- **[On-Call Rotation](/practices/on-call-rotation/)** — пути эскалации переплетены со структурой ротации.
+- **[Blameless Postmortem](/practices/blameless-postmortem/)** — требования к разбору зависят от уровня: у SEV0 постмортем обязателен, с публичной хронологией и ревью на уровне руководства, у SEV3 он необязателен или облегчённый.
+- **[Customer Communications](/practices/customer-communications/)** — уровень определяет и аудиторию, и ритм внешних сообщений.
+- **[Runbooks](/culture/runbooks/)** — матрица уровней входит в структуру runbook; пути эскалации записаны там же.
+- **[SLO Engineering](/engineering/slo-engineering/)** — скорость сжигания бюджета питает решение об уровне.
+- **[Service Ownership](/culture/service-ownership/)** — эскалация идёт по цепочке владения сервисом.
+- **[War Room Patterns](/practices/war-room-patterns/)** — SEV0 и выше требуют структурированного war room.
+- **[Severity vs Priority в трекерах](/practices/severity-vs-priority/)** — почему из одного `SEV2` могут получиться задачи и с `P0`, и с `P2`.
+- **[Action Items Tracking](/practices/action-items-tracking/)** — уровень определяет, нужен ли формальный разбор задач по итогам: для SEV0 и SEV1 обязателен, для SEV3 нет.
+- **[ChatOps](/engineering/chatops/)** — объявление инцидента слэш-командой (`/incident sev1 <описание>`) — каноническая команда ChatOps; по уровню сообщение уходит в разные каналы и разным группам дежурных.
+- **[Status Page Management](/practices/status-page-management/)** — соответствие между внутренним уровнем и публичным статусом компонента (`operational / degraded / partial outage / major outage`) задаётся формально, а не «по ощущениям».
 
 ## Открытые вопросы
 

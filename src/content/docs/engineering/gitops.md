@@ -7,7 +7,7 @@ status: draft
 
 За последние месяцы я не раз видел одну и ту же историю: разработчик просит ИИ-агента поправить конфигурацию прямо в кластере. Агент вносит правку. В кластере уже новое значение, а в репозитории осталось старое. Для обычной выкатки тому же агенту можно поручить открыть PR с правкой манифеста. Тогда изменение увидят и коллеги, и контроллер.
 
-В [Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/) код описывает инфраструктуру. [GitOps](/The-Way-of-SRE/glossary/#gitops) добавляет к этому контроллер: он читает желаемое состояние из Git и приводит кластер к нему.
+В [Infrastructure as Code](/engineering/infrastructure-as-code/) код описывает инфраструктуру. [GitOps](/glossary/#gitops) добавляет к этому контроллер: он читает желаемое состояние из Git и приводит кластер к нему.
 
 ## Что должен уметь
 
@@ -70,14 +70,14 @@ status: draft
 
 ## Связанные листья
 
-- **[Policy as Code](/The-Way-of-SRE/engineering/policy-as-code/)** — проверяет манифест до слияния PR и запрос на изменение в самом кластере. Успешная синхронизация не заменяет эти проверки.
-- **[Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/)** — там код описывает инфраструктуру, здесь git плюс непрерывное сведение. Одно работает без другого, на практике идут вместе.
-- **[Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/)** — canary, blue-green, feature flags. Argo Rollouts (с Argo CD) и Flagger (с Flux) — основные инструменты, которые работают внутри самого потока git.
-- **[Secrets Management](/The-Way-of-SRE/practices/secrets-management/)** — секреты в этом потоке: никогда открытым текстом, всегда через Sealed Secrets, External Secrets или SOPS.
-- **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — каталог сервиса содержит ссылку на его `Application` и репозиторий; владелец отвечает за поток PR.
-- **[Architecture Decision Records](/The-Way-of-SRE/practices/architecture-decision-records/)** — выбор инструмента (Argo CD или Flux), структуры репозиториев и схемы работы с секретами — типичные темы для ADR.
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — аварийный откат через `git revert` и синхронизацию — штатный способ гашения.
-- **[Containerization & Orchestration](/The-Way-of-SRE/engineering/container-orchestration/)** — Kubernetes — основная среда для GitOps; Argo CD и Flux синхронизируют git с состоянием кластера.
+- **[Policy as Code](/engineering/policy-as-code/)** — проверяет манифест до слияния PR и запрос на изменение в самом кластере. Успешная синхронизация не заменяет эти проверки.
+- **[Infrastructure as Code](/engineering/infrastructure-as-code/)** — там код описывает инфраструктуру, здесь git плюс непрерывное сведение. Одно работает без другого, на практике идут вместе.
+- **[Progressive Delivery](/practices/progressive-delivery/)** — canary, blue-green, feature flags. Argo Rollouts (с Argo CD) и Flagger (с Flux) — основные инструменты, которые работают внутри самого потока git.
+- **[Secrets Management](/practices/secrets-management/)** — секреты в этом потоке: никогда открытым текстом, всегда через Sealed Secrets, External Secrets или SOPS.
+- **[Service Ownership](/culture/service-ownership/)** — каталог сервиса содержит ссылку на его `Application` и репозиторий; владелец отвечает за поток PR.
+- **[Architecture Decision Records](/practices/architecture-decision-records/)** — выбор инструмента (Argo CD или Flux), структуры репозиториев и схемы работы с секретами — типичные темы для ADR.
+- **[Incident Response](/practices/incident-response/)** — аварийный откат через `git revert` и синхронизацию — штатный способ гашения.
+- **[Containerization & Orchestration](/engineering/container-orchestration/)** — Kubernetes — основная среда для GitOps; Argo CD и Flux синхронизируют git с состоянием кластера.
 
 ## Открытые вопросы
 

@@ -1,6 +1,6 @@
 # Шаблон: Матрица RACI
 
-Матрица RACI записывает, кто за какое решение отвечает: кто делает, кто утверждает, с кем советуются и кого ставят в известность. Зачем она нужна в работе со стейкхолдерами, разобрано в листе [Stakeholder Management](https://jtprogru.github.io/The-Way-of-SRE/culture/stakeholder-management/). Как она работает в катастрофе, когда главный вопрос «кому звонить и кто решает», — в листе [DR Policy & Stakeholders](https://jtprogru.github.io/The-Way-of-SRE/culture/dr-policy/).
+Матрица RACI записывает, кто за какое решение отвечает: кто делает, кто утверждает, с кем советуются и кого ставят в известность. Зачем она нужна в работе со стейкхолдерами, разобрано в листе [Stakeholder Management](https://sre.jtprog.ru/culture/stakeholder-management/). Как она работает в катастрофе, когда главный вопрос «кому звонить и кто решает», — в листе [DR Policy & Stakeholders](https://sre.jtprog.ru/culture/dr-policy/).
 
 ## Когда применять
 

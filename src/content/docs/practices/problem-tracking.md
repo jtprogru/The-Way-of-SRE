@@ -11,9 +11,9 @@ status: draft
 
 Проблема — причина или возможная причина одного или нескольких инцидентов. *Problem Tracking* — учёт таких проблем. Для каждой я завожу отдельную запись, указываю владельца, описываю условия отказа и то, как буду проверять исправление.
 
-Из словаря ITIL я беру ровно три термина: проблема, [известная ошибка](/The-Way-of-SRE/glossary/#known-error) (*known error*) и [обходное решение](/The-Way-of-SRE/glossary/#workaround) (*workaround*). Остальное — нумерация процессов и отдельная роль на каждый шаг — в продуктовой команде, по моим наблюдениям, не приживается.
+Из словаря ITIL я беру ровно три термина: проблема, [известная ошибка](/glossary/#known-error) (*known error*) и [обходное решение](/glossary/#workaround) (*workaround*). Остальное — нумерация процессов и отдельная роль на каждый шаг — в продуктовой команде, по моим наблюдениям, не приживается.
 
-Границы с соседями такие. [Incident Response](/The-Way-of-SRE/practices/incident-response/) отвечает за инцидент: вернуть сервис сейчас. [Blameless Postmortem](/The-Way-of-SRE/practices/blameless-postmortem/) разбирает один инцидент и порождает задачи (action items). [Action Items Tracking](/The-Way-of-SRE/practices/action-items-tracking/) следит, чтобы эти задачи были выполнены. В записи о проблеме я связываю результаты проверок, разборы и задачи. Даже если все задачи закрыты, остаётся вопрос: что теперь произойдёт в тех же условиях?
+Границы с соседями такие. [Incident Response](/practices/incident-response/) отвечает за инцидент: вернуть сервис сейчас. [Blameless Postmortem](/practices/blameless-postmortem/) разбирает один инцидент и порождает задачи (action items). [Action Items Tracking](/practices/action-items-tracking/) следит, чтобы эти задачи были выполнены. В записи о проблеме я связываю результаты проверок, разборы и задачи. Даже если все задачи закрыты, остаётся вопрос: что теперь произойдёт в тех же условиях?
 
 ## Что должен уметь
 
@@ -91,15 +91,15 @@ status: draft
 
 ## Связанные листья
 
-- **[Blameless Postmortem](/The-Way-of-SRE/practices/blameless-postmortem/)** — разбирает один инцидент; к одной проблеме могут относиться несколько разборов.
-- **[Action Items Tracking](/The-Way-of-SRE/practices/action-items-tracking/)** — покажет, что все задачи выполнены. Проверка исправления к этому моменту может ещё не состояться.
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — при восстановлении сервиса удобно сразу приложить к записи сведения о том, что помогло.
-- **[Postmortem Database](/The-Way-of-SRE/culture/postmortem-database/)** — архив, в котором повторы находят; этот лист — про то, что происходит с повтором после находки.
-- **[Runbooks](/The-Way-of-SRE/culture/runbooks/)** — обходное решение известной ошибки живёт в *runbook*, запись о проблеме на него ссылается.
-- **[Toil Tracking](/The-Way-of-SRE/engineering/toil-tracking/)** — обходное решение, которое дежурный выполняет руками каждую неделю, — это *toil* с известным источником.
-- **[SLO / Budget Review](/The-Way-of-SRE/culture/slo-budget-review/)** — там видно, какая доля бюджета ошибок ушла на одну проблему, и там же её ставят в план.
-- **[Trend Analysis](/The-Way-of-SRE/practices/trend-analysis/)** — как по журналам выкаток и дежурств найти условия отказа и проверить, где ещё он возможен.
-- **[Preventive Measures](/The-Way-of-SRE/practices/preventive-measures/)** — как выбрать защиту и что приложить к записи о проблеме в подтверждение того, что она сработала.
+- **[Blameless Postmortem](/practices/blameless-postmortem/)** — разбирает один инцидент; к одной проблеме могут относиться несколько разборов.
+- **[Action Items Tracking](/practices/action-items-tracking/)** — покажет, что все задачи выполнены. Проверка исправления к этому моменту может ещё не состояться.
+- **[Incident Response](/practices/incident-response/)** — при восстановлении сервиса удобно сразу приложить к записи сведения о том, что помогло.
+- **[Postmortem Database](/culture/postmortem-database/)** — архив, в котором повторы находят; этот лист — про то, что происходит с повтором после находки.
+- **[Runbooks](/culture/runbooks/)** — обходное решение известной ошибки живёт в *runbook*, запись о проблеме на него ссылается.
+- **[Toil Tracking](/engineering/toil-tracking/)** — обходное решение, которое дежурный выполняет руками каждую неделю, — это *toil* с известным источником.
+- **[SLO / Budget Review](/culture/slo-budget-review/)** — там видно, какая доля бюджета ошибок ушла на одну проблему, и там же её ставят в план.
+- **[Trend Analysis](/practices/trend-analysis/)** — как по журналам выкаток и дежурств найти условия отказа и проверить, где ещё он возможен.
+- **[Preventive Measures](/practices/preventive-measures/)** — как выбрать защиту и что приложить к записи о проблеме в подтверждение того, что она сработала.
 
 ## Открытые вопросы
 

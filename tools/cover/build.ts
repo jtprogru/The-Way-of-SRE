@@ -32,7 +32,7 @@ const BRANCH_SUBTITLE: Record<string, string> = {
   practices: 'процессы и ритуалы',
 };
 
-const SITE = 'jtprogru.github.io/The-Way-of-SRE';
+const SITE = 'sre.jtprog.ru';
 
 // --- Палитры ---------------------------------------------------------------
 

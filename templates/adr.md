@@ -1,6 +1,6 @@
 # Шаблон: ADR
 
-ADR записывает одно значимое техническое решение: в каком контексте его принимали, между чем выбирали и чем за выбор заплатили. Когда такая запись нужна и почему её не правят задним числом, разобрано в листе [Architecture Decision Records](https://jtprogru.github.io/The-Way-of-SRE/practices/architecture-decision-records/).
+ADR записывает одно значимое техническое решение: в каком контексте его принимали, между чем выбирали и чем за выбор заплатили. Когда такая запись нужна и почему её не правят задним числом, разобрано в листе [Architecture Decision Records](https://sre.jtprog.ru/practices/architecture-decision-records/).
 
 ## Когда применять
 

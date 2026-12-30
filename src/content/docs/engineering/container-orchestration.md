@@ -5,16 +5,16 @@ sfia: [3, 4, 5, 6]
 status: draft
 ---
 
-«У нас всё в Kubernetes» — в 2026 это звучит как «у нас всё на Linux» десять лет назад: уже не отличительная черта, а фон. И я регулярно вижу команды, где владение k8s сводится к `kubectl get pods` и копированию манифестов с прошлого проекта. Когда случается нетривиальный инцидент — отстаёт компакция etcd, под завис в `Terminating`, после обновления посыпался `CrashLoopBackOff`, политика сети не пускает трафик между пространствами имён, — выясняется, что control plane для команды чёрный ящик с веб-мордой. Этот лист — про то, что нужно знать, чтобы Kubernetes был не «магией платформенной команды», а наблюдаемой системой: контейнер как процесс (см. [Operating Systems](/The-Way-of-SRE/engineering/operating-systems/)), под как единица планирования, control plane как набор перекликающихся контроллеров.
+«У нас всё в Kubernetes» — в 2026 это звучит как «у нас всё на Linux» десять лет назад: уже не отличительная черта, а фон. И я регулярно вижу команды, где владение k8s сводится к `kubectl get pods` и копированию манифестов с прошлого проекта. Когда случается нетривиальный инцидент — отстаёт компакция etcd, под завис в `Terminating`, после обновления посыпался `CrashLoopBackOff`, политика сети не пускает трафик между пространствами имён, — выясняется, что control plane для команды чёрный ящик с веб-мордой. Этот лист — про то, что нужно знать, чтобы Kubernetes был не «магией платформенной команды», а наблюдаемой системой: контейнер как процесс (см. [Operating Systems](/engineering/operating-systems/)), под как единица планирования, control plane как набор перекликающихся контроллеров.
 
-У меня есть свой проект `orb-k8s-gitops` — шаблон выкатки приложений в несколько контуров k8s через Helmfile, с явным разделением «приложение», «контур», «значения». Он вырос из боли «как выкатить одно приложение в пять окружений без копипасты», и этот лист во многом про навыки, которые набирались на таких задачах. Граница с соседями: [Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/) — про то, *что разворачивается* (включая сам кластер); здесь — про то, *как кластер работает* после разворачивания. [GitOps](/The-Way-of-SRE/engineering/gitops/) — про модель доставки; здесь — про сам кластер, в который эта доставка идёт.
+У меня есть свой проект `orb-k8s-gitops` — шаблон выкатки приложений в несколько контуров k8s через Helmfile, с явным разделением «приложение», «контур», «значения». Он вырос из боли «как выкатить одно приложение в пять окружений без копипасты», и этот лист во многом про навыки, которые набирались на таких задачах. Граница с соседями: [Infrastructure as Code](/engineering/infrastructure-as-code/) — про то, *что разворачивается* (включая сам кластер); здесь — про то, *как кластер работает* после разворачивания. [GitOps](/engineering/gitops/) — про модель доставки; здесь — про сам кластер, в который эта доставка идёт.
 
 ## Что должен уметь
 
 Главный навык на уровне L4 — отлаживать под, **не открывая шпаргалку по kubectl**. Когда под в `CrashLoopBackOff`, последовательность примерно одна и та же: `kubectl describe pod` → события, число рестартов, код выхода → `kubectl logs --previous` → если контейнер падает раньше логов, `kubectl get events --sort-by=.lastTimestamp` → если планировщик не размещает, `kubectl describe node` → taints, нехватка ресурсов, affinity. Это не про память, а про понимание, что контроллер k8s делает на каждом шаге и где он оставляет следы. Я регулярно вижу команды, где эта последовательность есть у двух старших инженеров, а остальные открывают Grafana и ждут, что «оно само починится». День на [Kubernetes the Hard Way](https://github.com/kelseyhightower/kubernetes-the-hard-way) и `kubectl explain` по базовым ресурсам заметно меняет качество всех будущих дежурств.
 
 **L3**
-- Понимает, что контейнер — это процесс в пространствах имён и cgroups (см. [Operating Systems](/The-Way-of-SRE/engineering/operating-systems/)), а под — группа контейнеров с общей сетью. Различает `Deployment`, `StatefulSet`, `DaemonSet`, `Job` и `CronJob` и знает, для чего каждый.
+- Понимает, что контейнер — это процесс в пространствах имён и cgroups (см. [Operating Systems](/engineering/operating-systems/)), а под — группа контейнеров с общей сетью. Различает `Deployment`, `StatefulSet`, `DaemonSet`, `Job` и `CronJob` и знает, для чего каждый.
 - Работает с базовым `kubectl`: `get`, `describe`, `logs`, `exec`, `apply`, `delete`; читает манифест как YAML с `apiVersion`, `kind`, `metadata`, `spec` и `status`.
 
 **L4**
@@ -24,15 +24,15 @@ status: draft
 - Отлаживает сеть внутри кластера: `kubectl get svc` и `endpoints`, проверка DNS из отладочного пода, `NetworkPolicy`, логи контроллера ingress.
 
 **L5**
-- Управляет нагрузками через GitOps (см. [GitOps](/The-Way-of-SRE/engineering/gitops/)): шаблоны Helm и Kustomize, разделение значений по окружениям, обнаружение расхождений в ArgoCD и Flux. В `orb-k8s-gitops` у меня как раз пример схемы «приложение — окружение — значения».
+- Управляет нагрузками через GitOps (см. [GitOps](/engineering/gitops/)): шаблоны Helm и Kustomize, разделение значений по окружениям, обнаружение расхождений в ArgoCD и Flux. В `orb-k8s-gitops` у меня как раз пример схемы «приложение — окружение — значения».
 - Понимает control plane: kube-apiserver, etcd, controller-manager, scheduler, kubelet; знает, где лежат токены (`/var/run/secrets/kubernetes.io/serviceaccount/`), как работает RBAC (`Role`, `ClusterRole`, привязки), что означает отказ вебхука admission.
 - Проектирует политики на весь кластер: PodSecurity (в современных версиях — PSA), квоты и лимиты на пространства имён, `NetworkPolicy` с запретом по умолчанию и явными разрешениями.
 - Различает виды состояния: временное хранилище (`emptyDir`), постоянное (`PersistentVolume`, `PersistentVolumeClaim`, `StorageClass`) и внешнее (управляемая база через `Service` или `ExternalName`). Знает, что `StatefulSet` даёт стабильную идентичность, а не надёжность.
 
 **L6+**
-- Оценивает размен между своим кластером и управляемым (EKS, GKE, AKS, managed-k8s у облаков — см. [Cloud Providers](/The-Way-of-SRE/engineering/cloud-providers/)). Понимает, что уходит провайдеру (доступность control plane, etcd, обновления) и что остаётся команде (узлы, дополнения, сеть, наблюдаемость).
+- Оценивает размен между своим кластером и управляемым (EKS, GKE, AKS, managed-k8s у облаков — см. [Cloud Providers](/engineering/cloud-providers/)). Понимает, что уходит провайдеру (доступность control plane, etcd, обновления) и что остаётся команде (узлы, дополнения, сеть, наблюдаемость).
 - Планирует обновления: с каким ритмом брать минорные версии, чем ловить устаревшие API (`pluto`, `kube-no-trouble`), как крутить пулы узлов, когда снимать копию etcd. Готов к неприятным случаям: заклинивший PDB, бессмертные поды, циклы вебхуков.
-- Учит команду: разбирает инциденты в k8s как демонстрацию, ведёт планы обновлений, записывает инварианты кластера — то, что ломать нельзя, — в [runbook'ах](/The-Way-of-SRE/culture/runbooks/).
+- Учит команду: разбирает инциденты в k8s как демонстрацию, ведёт планы обновлений, записывает инварианты кластера — то, что ломать нельзя, — в [runbook'ах](/culture/runbooks/).
 
 ## Материалы
 
@@ -40,7 +40,7 @@ status: draft
 
 - Kelsey Hightower, Brendan Burns, Joe Beda — **[Kubernetes: Up & Running](https://www.oreilly.com/library/view/kubernetes-up-and/9781098110192/)** (O'Reilly, 3-е изд., 2022). Если выбирать одну книгу для входа — эту. Авторы — те же люди, что строили Kubernetes в Google; идиоматика правильная.
 - Marko Lukša — **[Kubernetes in Action](https://www.manning.com/books/kubernetes-in-action-second-edition)** (Manning, 2-е изд., 2023). Более инженерная альтернатива: больше про *как устроено*, меньше про *как пользоваться*. Глава про внутренности control plane — лучшая, что я видел в открытом доступе.
-- Liz Rice — **[Container Security](https://www.oreilly.com/library/view/container-security/9781492056690/)** (O'Reilly, 2020). Уже упомянута в [Operating Systems](/The-Way-of-SRE/engineering/operating-systems/); здесь особенно интересны главы про среду исполнения контейнеров и модель безопасности k8s.
+- Liz Rice — **[Container Security](https://www.oreilly.com/library/view/container-security/9781492056690/)** (O'Reilly, 2020). Уже упомянута в [Operating Systems](/engineering/operating-systems/); здесь особенно интересны главы про среду исполнения контейнеров и модель безопасности k8s.
 - Bilgin Ibryam, Roland Huß — **Kubernetes Patterns** (O'Reilly, 2-е изд., 2023). Каталог паттернов проектирования нагрузок: sidecar, инициализирующие контейнеры, ambassador, выбор лидера. По моим наблюдениям, эти паттерны спасают команды от изобретения «своего оператора» там, где задача типовая.
 
 ### Статьи и доклады
@@ -57,7 +57,7 @@ status: draft
 - **[k9s](https://k9scli.io/)** — текстовый интерфейс поверх kubectl. По моим наблюдениям, чаще всего берут именно его; lens и headlamp — на любителя.
 - **[Helm](https://helm.sh/)** / **[Kustomize](https://kustomize.io/)** — упаковка и шаблонизация манифестов. Helm — индустриальный стандарт для сторонних чартов; Kustomize встроен в `kubectl` и проще для своих приложений без сложных шаблонов.
 - **[Helmfile](https://helmfile.readthedocs.io/)** — декларативная обёртка над Helm для нескольких релизов и окружений. Использую в `orb-k8s-gitops`: даёт структуру «приложение × окружение» без копипасты значений.
-- **[ArgoCD](https://argo-cd.readthedocs.io/)** / **[Flux](https://fluxcd.io/)** — операторы GitOps (см. [GitOps](/The-Way-of-SRE/engineering/gitops/)). ArgoCD использую в [`evo-tf-argocd`](https://github.com/jtprogru/evo-tf-argocd) — демо для Cloud.ru Evolution Managed Kubernetes.
+- **[ArgoCD](https://argo-cd.readthedocs.io/)** / **[Flux](https://fluxcd.io/)** — операторы GitOps (см. [GitOps](/engineering/gitops/)). ArgoCD использую в [`evo-tf-argocd`](https://github.com/jtprogru/evo-tf-argocd) — демо для Cloud.ru Evolution Managed Kubernetes.
 - **[kind](https://kind.sigs.k8s.io/)** / **[k3s](https://k3s.io/)** / **[minikube](https://minikube.sigs.k8s.io/)** — локальный k8s для разработки. По моим наблюдениям, в 2026 чаще берут `kind` для CI и `k3s` для периферии и IoT.
 - **[kube-no-trouble](https://github.com/doitintl/kube-no-trouble)** / **[pluto](https://github.com/FairwindsOps/pluto)** — поиск устаревших API перед обновлением. В конвейере обновления обязательны.
 - **[stern](https://github.com/stern/stern)** / **[kail](https://github.com/boz/kail)** — логи сразу из многих подов. Когда у сервиса десять реплик, читать `kubectl logs` по одному — пытка.
@@ -76,7 +76,7 @@ Liveness без readiness — прямой путь к аварии на обн�
 
 **Под — единица планирования, а не единица приложения.** Я регулярно вижу сервисы, упакованные в под из двух контейнеров: основной и вспомогательный. У вспомогательного нет своего жизненного цикла, отдельно он не масштабируется, перезапускается вместе с основным. А ресурсы ест полноценно. Здоровая модель: под — набор контейнеров, которые **живут и умирают вместе** (sidecar под логи, инициализирующий контейнер под миграции, временный контейнер под отладку). Всё остальное — отдельные `Deployment` с `Service` между ними. Паттерн разобран в «Kubernetes Patterns» как разница между sidecar, adapter и ambassador.
 
-**Манифест без запросов ресурсов — сирота для планировщика.** Планировщик выбирает узел по `spec.containers[*].resources.requests`. Без них под попадает в класс `BestEffort`: при нехватке памяти ядро выселяет его первым, а планировщик не учитывает его потребление, когда считает свободное место. По моим наблюдениям, кластеры без явных запросов на всех нагрузках живут до первого всплеска потребления памяти, после которого выселяется случайный набор подов и команда не понимает, почему легло именно это. Минимум — `requests` по CPU и памяти на каждый контейнер, обоснованные замерами из [Performance & Profiling](/The-Way-of-SRE/engineering/performance-profiling/).
+**Манифест без запросов ресурсов — сирота для планировщика.** Планировщик выбирает узел по `spec.containers[*].resources.requests`. Без них под попадает в класс `BestEffort`: при нехватке памяти ядро выселяет его первым, а планировщик не учитывает его потребление, когда считает свободное место. По моим наблюдениям, кластеры без явных запросов на всех нагрузках живут до первого всплеска потребления памяти, после которого выселяется случайный набор подов и команда не понимает, почему легло именно это. Минимум — `requests` по CPU и памяти на каждый контейнер, обоснованные замерами из [Performance & Profiling](/engineering/performance-profiling/).
 
 **Обновление — это больше, чем «раз в три месяца».** Каждый минорный релиз уносит с собой часть API: `policy/v1beta1` для PDB исчез в 1.25, `flowcontrol.apiserver.k8s.io/v1beta2` — в 1.29. Без проверки перед обновлением (`pluto`, `kube-no-trouble`) команда узнаёт о ломающем изменении в момент упавшей выкатки. Здоровый порядок такой: найти устаревшие API → починить манифесты → обновить стейдж → выдержать не меньше недели → обновить один узел в проде → раскатать остальное. Автомасштабирование кластера и дополнения (cert-manager, контроллер ingress, CNI) — отдельная ось совместимости; обновление k8s без обновления дополнений и порождает большую часть «странных багов».
 
@@ -84,14 +84,14 @@ Liveness без readiness — прямой путь к аварии на обн�
 
 ## Связанные листья
 
-- **[Operating Systems](/The-Way-of-SRE/engineering/operating-systems/)** — контейнер — это процесс в пространствах имён и cgroups; отладка пода часто заканчивается на уровне ядра (`/proc`, `nsenter`, `dmesg`).
-- **[Networking](/The-Way-of-SRE/engineering/networking/)** — оверлейные сети (Calico, Cilium, Flannel), внутренности плагинов CNI, сетевые политики, kube-proxy и IPVS, контроллеры ingress — стык с сетевым доменом.
-- **[Service Mesh](/The-Way-of-SRE/engineering/service-mesh/)** — следующий слой поверх трафика между подами: mTLS, перевод трафика, наблюдаемость на уровне L7 через sidecar.
-- **[Cloud Providers](/The-Way-of-SRE/engineering/cloud-providers/)** — управляемый k8s (EKS, GKE, AKS, Yandex Managed Kubernetes) сдвигает границу ответственности: control plane живёт у провайдера.
-- **[Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/)** — кластер разворачивается через Terraform или Pulumi; манифесты — следующий слой того же декларативного подхода.
-- **[GitOps](/The-Way-of-SRE/engineering/gitops/)** — Argo CD и Flux синхронизируют git с состоянием кластера; естественный механизм доставки для всего, что живёт в k8s.
-- **[Resilience Patterns](/The-Way-of-SRE/engineering/resilience-patterns/)** — `PodDisruptionBudget`, `HorizontalPodAutoscaler`, ограничения на распределение по зонам — родные для k8s реализации тех же паттернов устойчивости.
-- **[Capacity Planning](/The-Way-of-SRE/engineering/capacity-planning/)** — запросы и лимиты плюс автомасштабирование кластера переводят планирование мощностей в декларативный формат.
+- **[Operating Systems](/engineering/operating-systems/)** — контейнер — это процесс в пространствах имён и cgroups; отладка пода часто заканчивается на уровне ядра (`/proc`, `nsenter`, `dmesg`).
+- **[Networking](/engineering/networking/)** — оверлейные сети (Calico, Cilium, Flannel), внутренности плагинов CNI, сетевые политики, kube-proxy и IPVS, контроллеры ingress — стык с сетевым доменом.
+- **[Service Mesh](/engineering/service-mesh/)** — следующий слой поверх трафика между подами: mTLS, перевод трафика, наблюдаемость на уровне L7 через sidecar.
+- **[Cloud Providers](/engineering/cloud-providers/)** — управляемый k8s (EKS, GKE, AKS, Yandex Managed Kubernetes) сдвигает границу ответственности: control plane живёт у провайдера.
+- **[Infrastructure as Code](/engineering/infrastructure-as-code/)** — кластер разворачивается через Terraform или Pulumi; манифесты — следующий слой того же декларативного подхода.
+- **[GitOps](/engineering/gitops/)** — Argo CD и Flux синхронизируют git с состоянием кластера; естественный механизм доставки для всего, что живёт в k8s.
+- **[Resilience Patterns](/engineering/resilience-patterns/)** — `PodDisruptionBudget`, `HorizontalPodAutoscaler`, ограничения на распределение по зонам — родные для k8s реализации тех же паттернов устойчивости.
+- **[Capacity Planning](/engineering/capacity-planning/)** — запросы и лимиты плюс автомасштабирование кластера переводят планирование мощностей в декларативный формат.
 
 ## Открытые вопросы
 
@@ -101,4 +101,4 @@ Liveness без readiness — прямой путь к аварии на обн�
 
 **Несколько кластеров сразу** — федерация, virtual kubelet, Cluster API. Большинству команд хватает одного кластера на окружение, а несколько добавляют отдельный класс сложности, который я в проде не разворачивал. Есть опыт — расскажите через PR.
 
-**Service Mesh как обязательный слой** обсуждается в листе [Service Mesh](/The-Way-of-SRE/engineering/service-mesh/). Короткий ответ там такой. Чаще нет, чем да.
+**Service Mesh как обязательный слой** обсуждается в листе [Service Mesh](/engineering/service-mesh/). Короткий ответ там такой. Чаще нет, чем да.

@@ -5,7 +5,7 @@ sfia: [3, 4, 5, 6]
 status: draft
 ---
 
-«Выкатим сразу всем» — так живут команды без progressive delivery, и я регулярно вижу, чем это заканчивается: инцидент в проде с blast radius во весь трафик. Progressive Delivery — это **дисциплина** выкатки малыми долями с возможностью посмотреть и откатиться. Код едет через [canary](/The-Way-of-SRE/glossary/#canary-release) с явным гейтом по SLI, feature flag отделяет релиз от деплоя, а откат срабатывает по burn rate, а не по чьей-то команде «жми кнопку». Главная практика внутри L1 `Change Management`.
+«Выкатим сразу всем» — так живут команды без progressive delivery, и я регулярно вижу, чем это заканчивается: инцидент в проде с blast radius во весь трафик. Progressive Delivery — это **дисциплина** выкатки малыми долями с возможностью посмотреть и откатиться. Код едет через [canary](/glossary/#canary-release) с явным гейтом по SLI, feature flag отделяет релиз от деплоя, а откат срабатывает по burn rate, а не по чьей-то команде «жми кнопку». Главная практика внутри L1 `Change Management`.
 
 ## Что должен уметь
 
@@ -74,15 +74,15 @@ Canary без health gate — это не canary, а «пусть постоит
 
 ## Связанные листья
 
-- **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — владелец сервиса отвечает за деплой; каталог фиксирует политику выкатки.
-- **[Runbooks](/The-Way-of-SRE/culture/runbooks/)** — процедура отката для каждого сервиса — обязательный runbook; её качество прямо определяет MTTR при сбое деплоя.
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — откат во время инцидента — стандартный способ погасить.
-- **[SLI-based Alerting](/The-Way-of-SRE/engineering/sli-based-alerting/)** — burn rate на фазе канарейки и есть тот самый гейт; алертинг — основа автоотката.
-- **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — SLO определяет, насколько безопасна фаза канарейки; без явного SLO гейт настроить не из чего.
-- **[GitOps](/The-Way-of-SRE/engineering/gitops/)** — Argo Rollouts (с ArgoCD) и Flagger (с Flux) — нативные для GitOps инструменты progressive delivery.
-- **[Test Strategy](/The-Way-of-SRE/engineering/test-strategy/)** — тесты до деплоя и канарейка как проверка в бою дополняют друг друга.
-- **[Change Governance](/The-Way-of-SRE/practices/change-governance/)** — *техника* выкатки (этот лист) и *политика с процессом* (соседний) — две половины одной практики. Канарейка без явной классификации изменений — половина дела.
-- **[DORA Metrics](/The-Way-of-SRE/culture/dora-metrics/)** — эффект progressive delivery проверяется по throughput и instability; для восстановления после неудачного deploy используется failed deployment recovery time, а не общий MTTR инцидентов.
+- **[Service Ownership](/culture/service-ownership/)** — владелец сервиса отвечает за деплой; каталог фиксирует политику выкатки.
+- **[Runbooks](/culture/runbooks/)** — процедура отката для каждого сервиса — обязательный runbook; её качество прямо определяет MTTR при сбое деплоя.
+- **[Incident Response](/practices/incident-response/)** — откат во время инцидента — стандартный способ погасить.
+- **[SLI-based Alerting](/engineering/sli-based-alerting/)** — burn rate на фазе канарейки и есть тот самый гейт; алертинг — основа автоотката.
+- **[SLO Engineering](/engineering/slo-engineering/)** — SLO определяет, насколько безопасна фаза канарейки; без явного SLO гейт настроить не из чего.
+- **[GitOps](/engineering/gitops/)** — Argo Rollouts (с ArgoCD) и Flagger (с Flux) — нативные для GitOps инструменты progressive delivery.
+- **[Test Strategy](/engineering/test-strategy/)** — тесты до деплоя и канарейка как проверка в бою дополняют друг друга.
+- **[Change Governance](/practices/change-governance/)** — *техника* выкатки (этот лист) и *политика с процессом* (соседний) — две половины одной практики. Канарейка без явной классификации изменений — половина дела.
+- **[DORA Metrics](/culture/dora-metrics/)** — эффект progressive delivery проверяется по throughput и instability; для восстановления после неудачного deploy используется failed deployment recovery time, а не общий MTTR инцидентов.
 
 ## Открытые вопросы
 - **Rollback Discipline** *(TBD)* — учения на откат, автоматическая проверка отката в CI, time-to-rollback как отдельная метрика.

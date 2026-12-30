@@ -5,7 +5,7 @@ sfia: [3, 4, 5, 6]
 status: draft
 ---
 
-Я регулярно вижу конвейеры, настолько медленные и нестабильные, что разработчик успевает переключиться на другую задачу раньше, чем придёт результат. Диаграмма Continuous Delivery тут уже ничего не объясняет. [CI/CD](/The-Way-of-SRE/glossary/#ci-cd) — про измеримую скорость обратной связи, **неизменяемые артефакты** с явным версионированием и системную работу с нестабильными тестами. Это не «инструмент команды DevOps», а **платформа**, на которой стоят [Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/), [Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/) и [GitOps](/The-Way-of-SRE/engineering/gitops/). Соседний лист к [Programming Languages](/The-Way-of-SRE/engineering/programming-languages/) под L1 `Programming / Scripting`.
+Я регулярно вижу конвейеры, настолько медленные и нестабильные, что разработчик успевает переключиться на другую задачу раньше, чем придёт результат. Диаграмма Continuous Delivery тут уже ничего не объясняет. [CI/CD](/glossary/#ci-cd) — про измеримую скорость обратной связи, **неизменяемые артефакты** с явным версионированием и системную работу с нестабильными тестами. Это не «инструмент команды DevOps», а **платформа**, на которой стоят [Progressive Delivery](/practices/progressive-delivery/), [Infrastructure as Code](/engineering/infrastructure-as-code/) и [GitOps](/engineering/gitops/). Соседний лист к [Programming Languages](/engineering/programming-languages/) под L1 `Programming / Scripting`.
 
 ## Что должен уметь
 
@@ -13,7 +13,7 @@ status: draft
 
 **L3**
 - Различает CI и CD; работает с конвейером своего сервиса: запускает задачи, читает логи, разбирает падения, перезапускает. Знает стратегию ветвления своей команды.
-- Пишет автоматические тесты в CI: модульные и интеграционные. Понимает пирамиду тестов (см. [Test Strategy](/The-Way-of-SRE/engineering/test-strategy/)).
+- Пишет автоматические тесты в CI: модульные и интеграционные. Понимает пирамиду тестов (см. [Test Strategy](/engineering/test-strategy/)).
 
 **L4**
 - Собирает конвейер сервиса с нуля: этапы (сборка → тесты → проверка безопасности → выкатка), хранение артефактов (неизменяемые, с осмысленными версиями), продвижение по окружениям. Конвейер описан кодом в репозитории сервиса и проходит ревью через PR.
@@ -41,7 +41,7 @@ status: draft
 - DORA — **[Software delivery performance metrics](https://dora.dev/guides/dora-metrics/)**. Актуальные определения пяти метрик, границы их применимости и типовые ошибки измерения.
 - Paul Hammant — **[trunkbaseddevelopment.com](https://trunkbaseddevelopment.com/)**. Полный справочник по trunk-based development; альтернатива GitFlow с обоснованием.
 - Mike Bland — **[Goto Fail, Heartbleed, and Unit Testing Culture](https://martinfowler.com/articles/testing-culture.html)** (martinfowler.com). Почему модульные тесты без культуры их писать бесполезны.
-- SLSA project — **[SLSA specification v1.2](https://slsa.dev/spec/v1.2/)**. Текущие дорожки Build и Source; старая единая шкала от 1 до 4 больше не описывает актуальную спецификацию. См. [Supply Chain Security](/The-Way-of-SRE/practices/supply-chain-security/).
+- SLSA project — **[SLSA specification v1.2](https://slsa.dev/spec/v1.2/)**. Текущие дорожки Build и Source; старая единая шкала от 1 до 4 больше не описывает актуальную спецификацию. См. [Supply Chain Security](/practices/supply-chain-security/).
 
 ### Инструменты
 
@@ -70,22 +70,22 @@ status: draft
 
 Метрики DORA измеряют, но цель продукта не заменяют. «Увеличим частоту выкаток», не глядя на нестабильность, — это стимул оптимизировать счётчик, и я такое вижу регулярно. Лечится тем, что на дашборде рядом живут все пять текущих метрик и подписана версия их определений.
 
-**Подписанные артефакты и SBOM по умолчанию.** Конкретные обязательства и сроки зависят от того, какое регулирование к вам применимо, и это единственная часть темы, которую нельзя списать из чужого блога. Механика же одинаковая для всех: подпись и SBOM дают проверяемые данные о происхождении и составе того, что вы кладёте в прод. Актуальные дорожки SLSA разобраны в [Supply Chain Security](/The-Way-of-SRE/practices/supply-chain-security/).
+**Подписанные артефакты и SBOM по умолчанию.** Конкретные обязательства и сроки зависят от того, какое регулирование к вам применимо, и это единственная часть темы, которую нельзя списать из чужого блога. Механика же одинаковая для всех: подпись и SBOM дают проверяемые данные о происхождении и составе того, что вы кладёте в прод. Актуальные дорожки SLSA разобраны в [Supply Chain Security](/practices/supply-chain-security/).
 
 Граница практики проходит по размеру и по частоте изменений. Конвейер за десять минут и карантин для нестабильных тестов окупаются там, где в день проходит хотя бы несколько изменений. Для сервиса, который трогают раз в квартал, вся эта машинерия — накладные расходы. Там честнее ручная сборка по чеклисту и один тест на дым. Обратная сторона тоже есть, и она дороже: конвейер, обвешанный проверками до сорока минут, команда начинает обходить — мержит с флагом «пропустить тесты», выкатывает руками, и формально всё зелёное.
 
 ## Связанные листья
 
-- **[Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/)** — CI/CD как платформа для canary, blue-green и feature flags. Без надёжного конвейера и trunk-based development они не собираются.
-- **[Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/)** — изменения инфраструктуры проходят тем же конвейером: `plan` показывает, что будет, `apply` идёт после согласования.
-- **[GitOps](/The-Way-of-SRE/engineering/gitops/)** — Git как источник истины, CI/CD как движок исполнения.
-- **[Programming Languages](/The-Way-of-SRE/engineering/programming-languages/)** — тесты, линтеры и сборка любого языка живут внутри конвейера.
-- **[Test Strategy](/The-Way-of-SRE/engineering/test-strategy/)** — пара к этому листу: тесты живут в конвейере, а без стратегии зелёный CI даёт ложную уверенность.
-- **[Supply Chain Security](/The-Way-of-SRE/practices/supply-chain-security/)** — SLSA, Sigstore, SBOM, одноразовые раннеры. Конвейер — главная поверхность атаки на цепочку поставок.
-- **[Secrets Management](/The-Way-of-SRE/practices/secrets-management/)** — тот же OIDC; конвейер — один из главных источников утечек.
-- **[Workload Identity](/The-Way-of-SRE/practices/workload-identity/)** — федерация OIDC убирает вечные облачные ключи из секретов репозитория: задача получает короткоживущий токен на один запуск.
-- **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — конвейером владеет команда сервиса, а не «централизованный DevOps, который настраивает за всех».
-- **[Change Governance](/The-Way-of-SRE/practices/change-governance/)** — проверка готовности к проду реализуется как рубеж в конвейере; деление изменений на типовые и обычные опирается на то, что конвейер может подтвердить.
+- **[Progressive Delivery](/practices/progressive-delivery/)** — CI/CD как платформа для canary, blue-green и feature flags. Без надёжного конвейера и trunk-based development они не собираются.
+- **[Infrastructure as Code](/engineering/infrastructure-as-code/)** — изменения инфраструктуры проходят тем же конвейером: `plan` показывает, что будет, `apply` идёт после согласования.
+- **[GitOps](/engineering/gitops/)** — Git как источник истины, CI/CD как движок исполнения.
+- **[Programming Languages](/engineering/programming-languages/)** — тесты, линтеры и сборка любого языка живут внутри конвейера.
+- **[Test Strategy](/engineering/test-strategy/)** — пара к этому листу: тесты живут в конвейере, а без стратегии зелёный CI даёт ложную уверенность.
+- **[Supply Chain Security](/practices/supply-chain-security/)** — SLSA, Sigstore, SBOM, одноразовые раннеры. Конвейер — главная поверхность атаки на цепочку поставок.
+- **[Secrets Management](/practices/secrets-management/)** — тот же OIDC; конвейер — один из главных источников утечек.
+- **[Workload Identity](/practices/workload-identity/)** — федерация OIDC убирает вечные облачные ключи из секретов репозитория: задача получает короткоживущий токен на один запуск.
+- **[Service Ownership](/culture/service-ownership/)** — конвейером владеет команда сервиса, а не «централизованный DevOps, который настраивает за всех».
+- **[Change Governance](/practices/change-governance/)** — проверка готовности к проду реализуется как рубеж в конвейере; деление изменений на типовые и обычные опирается на то, что конвейер может подтвердить.
 
 ## Открытые вопросы
 

@@ -1,6 +1,6 @@
 # Шаблон: Сценарий Game Day
 
-Сценарий game day записывает одну тренировку реакции на инцидент: что отрабатываем, как устроена игра, где она останавливается и что из неё вынесли. Сам ритуал разобран в листе [Game Day / Chaos Drills](https://jtprogru.github.io/The-Way-of-SRE/culture/game-day/), проверка гипотез инъекцией — в листе [Chaos Engineering](https://jtprogru.github.io/The-Way-of-SRE/engineering/chaos-engineering/).
+Сценарий game day записывает одну тренировку реакции на инцидент: что отрабатываем, как устроена игра, где она останавливается и что из неё вынесли. Сам ритуал разобран в листе [Game Day / Chaos Drills](https://sre.jtprog.ru/culture/game-day/), проверка гипотез инъекцией — в листе [Chaos Engineering](https://sre.jtprog.ru/engineering/chaos-engineering/).
 
 ## Когда применять
 

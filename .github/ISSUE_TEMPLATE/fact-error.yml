@@ -12,7 +12,7 @@ body:
     attributes:
       label: Лист
       description: Адрес страницы на сайте
-      placeholder: https://jtprogru.github.io/The-Way-of-SRE/practices/incident-response/
+      placeholder: https://sre.jtprog.ru/practices/incident-response/
     validations:
       required: true
 
