@@ -7,7 +7,7 @@ status: draft
 
 Когда у нас впервые встал вопрос об отключении пользователя, дежурному пришлось дойти до владельца продукта и технического директора. После этого мы с ними договорились, какие решения во время инцидента можем принимать внутри команды. В другой раз дежурный пришёл ко мне, и согласование осталось на уровне лидов команды. Мы вместе решили не идти за разрешением к директору и быстро устранили сбой. Согласование никуда не делось: просто на этот раз мы знали, чьего решения достаточно.
 
-Граница: [Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/) — *техника* выкатки (canary, blue-green, feature flag). Change Governance — политика и процесс: что считается рискованным, кто согласует, когда заморозка. [Architecture Decision Records](/The-Way-of-SRE/practices/architecture-decision-records/) — про архитектурные решения; change governance — про решения о выкатке, у которых цена ошибки лежит в production.
+Граница: [Progressive Delivery](/practices/progressive-delivery/) — *техника* выкатки (canary, blue-green, feature flag). Change Governance — политика и процесс: что считается рискованным, кто согласует, когда заморозка. [Architecture Decision Records](/practices/architecture-decision-records/) — про архитектурные решения; change governance — про решения о выкатке, у которых цена ошибки лежит в production.
 
 ## Что должен уметь
 
@@ -72,15 +72,15 @@ status: draft
 
 ## Связанные листья
 
-- **[Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/)** — техника выкатки: canary, blue-green, feature flag. Этот лист про политику, то есть что катим и кто согласует; соседний — про то, как выкатить безопасно.
-- **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — error budget питает решение о заморозке. SLO без такой привязки — дашборд, а не инструмент.
-- **[Architecture Decision Records](/The-Way-of-SRE/practices/architecture-decision-records/)** — ADR отвечает за архитектурные решения, вроде выбора технологии или паттерна; change governance — за операционные: что и когда катится.
-- **[Action Items Tracking](/The-Way-of-SRE/practices/action-items-tracking/)** — открытые пункты PRR — те же задачи по итогам разбора; довести их до запуска и есть часть процедуры.
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — там первая часть истории: почему вопрос об отключении пользователя дошёл до руководства и о чём мы договорились после.
-- **[Production Readiness Review](/The-Way-of-SRE/practices/production-readiness-review/)** — сам рубеж разобран отдельно: как вести чек-лист, что считать доказательством и как практика живёт на десятках сервисов.
-- **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — каталог сервисов хранит статус PRR (пройден, не пройден, в процессе); это часть ответа на вопрос «есть ли владелец и готов ли сервис к production».
-- **[Blameless Postmortem](/The-Way-of-SRE/practices/blameless-postmortem/)** — когда инцидент случился из-за изменения, задачи по итогам разбора почти всегда упираются в процесс: PRR не было, откат не работал, согласование пропустили.
-- **[DORA Metrics](/The-Way-of-SRE/culture/dora-metrics/)** — доля неудачных изменений и время от коммита до production — прямой сигнал о качестве процесса: тяжёлые согласования растят время, слабая дисциплина разбора растит долю неудач.
+- **[Progressive Delivery](/practices/progressive-delivery/)** — техника выкатки: canary, blue-green, feature flag. Этот лист про политику, то есть что катим и кто согласует; соседний — про то, как выкатить безопасно.
+- **[SLO Engineering](/engineering/slo-engineering/)** — error budget питает решение о заморозке. SLO без такой привязки — дашборд, а не инструмент.
+- **[Architecture Decision Records](/practices/architecture-decision-records/)** — ADR отвечает за архитектурные решения, вроде выбора технологии или паттерна; change governance — за операционные: что и когда катится.
+- **[Action Items Tracking](/practices/action-items-tracking/)** — открытые пункты PRR — те же задачи по итогам разбора; довести их до запуска и есть часть процедуры.
+- **[Incident Response](/practices/incident-response/)** — там первая часть истории: почему вопрос об отключении пользователя дошёл до руководства и о чём мы договорились после.
+- **[Production Readiness Review](/practices/production-readiness-review/)** — сам рубеж разобран отдельно: как вести чек-лист, что считать доказательством и как практика живёт на десятках сервисов.
+- **[Service Ownership](/culture/service-ownership/)** — каталог сервисов хранит статус PRR (пройден, не пройден, в процессе); это часть ответа на вопрос «есть ли владелец и готов ли сервис к production».
+- **[Blameless Postmortem](/practices/blameless-postmortem/)** — когда инцидент случился из-за изменения, задачи по итогам разбора почти всегда упираются в процесс: PRR не было, откат не работал, согласование пропустили.
+- **[DORA Metrics](/culture/dora-metrics/)** — доля неудачных изменений и время от коммита до production — прямой сигнал о качестве процесса: тяжёлые согласования растят время, слабая дисциплина разбора растит долю неудач.
 
 ## Открытые вопросы
 

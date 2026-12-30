@@ -5,14 +5,14 @@ sfia: [3, 4, 5, 6]
 status: draft
 ---
 
-«LGTM» через сорок секунд после открытия PR, который трогает авторизацию. Вижу такое регулярно и считаю главным антипаттерном темы. Ревью прошло, галочка стоит, а никто не проверил ни авторизацию на новом endpoint, ни экранирование вывода, ни то, что свежая зависимость не тянет за собой уязвимую транзитивную версию. Security Code Review — это **дисциплина проверки собственного кода на дефекты безопасности на этапе review**: человеческое ревью на классы багов, которые линтер не ловит в принципе (broken access control, логика авторизации), плюс автоматика — [SAST](/The-Way-of-SRE/glossary/#sast), [SCA](/The-Way-of-SRE/glossary/#sca) и secret scanning — поставленная как CI-гейт, а не как необязательный комментарий в PR. Граница с [Threat Modeling](/The-Way-of-SRE/practices/threat-modeling/): моделирование угроз на этапе проектирования отвечает, *что может пойти не так*, а ревью на этапе кода проверяет, *что написанное этого не допускает*. Граница с [Vulnerability Management](/The-Way-of-SRE/practices/vulnerability-management/): тот лист про реакцию на уже известные CVE в зависимостях, этот — про дефекты в **своём** коде, пойманные до мержа.
+«LGTM» через сорок секунд после открытия PR, который трогает авторизацию. Вижу такое регулярно и считаю главным антипаттерном темы. Ревью прошло, галочка стоит, а никто не проверил ни авторизацию на новом endpoint, ни экранирование вывода, ни то, что свежая зависимость не тянет за собой уязвимую транзитивную версию. Security Code Review — это **дисциплина проверки собственного кода на дефекты безопасности на этапе review**: человеческое ревью на классы багов, которые линтер не ловит в принципе (broken access control, логика авторизации), плюс автоматика — [SAST](/glossary/#sast), [SCA](/glossary/#sca) и secret scanning — поставленная как CI-гейт, а не как необязательный комментарий в PR. Граница с [Threat Modeling](/practices/threat-modeling/): моделирование угроз на этапе проектирования отвечает, *что может пойти не так*, а ревью на этапе кода проверяет, *что написанное этого не допускает*. Граница с [Vulnerability Management](/practices/vulnerability-management/): тот лист про реакцию на уже известные CVE в зависимостях, этот — про дефекты в **своём** коде, пойманные до мержа.
 
 ## Что должен уметь
 
-Главный навык на уровне L4 — отличать **находку по безопасности от придирки к стилю** и проверять то, что SAST принципиально не видит. Поиск по шаблону хорошо ловит склейку SQL-строк или захардкоженный ключ, но broken access control — уязвимость №1 в [OWASP Top 10](/The-Way-of-SRE/glossary/#owasp-top-10) — это **логика**: «на этом endpoint проверяется, что пользователь владеет ресурсом, или любой авторизованный может прочитать чужой объект по id?». Такое находит человек, который читает код с вопросом «как это сломать», а не сканер. Я регулярно вижу команды, которые поставили SAST и считают security review закрытым — автоматика тут половина дела, вторая половина в голове ревьюера.
+Главный навык на уровне L4 — отличать **находку по безопасности от придирки к стилю** и проверять то, что SAST принципиально не видит. Поиск по шаблону хорошо ловит склейку SQL-строк или захардкоженный ключ, но broken access control — уязвимость №1 в [OWASP Top 10](/glossary/#owasp-top-10) — это **логика**: «на этом endpoint проверяется, что пользователь владеет ресурсом, или любой авторизованный может прочитать чужой объект по id?». Такое находит человек, который читает код с вопросом «как это сломать», а не сканер. Я регулярно вижу команды, которые поставили SAST и считают security review закрытым — автоматика тут половина дела, вторая половина в голове ревьюера.
 
 **L3**
-- Знает категории [OWASP Top 10](/The-Way-of-SRE/glossary/#owasp-top-10) (injection, broken access control, insecure design, ...); находит очевидные дефекты в собственном PR — захардкоженный секрет, конкатенация SQL, отсутствующая проверка авторизации, небезопасная десериализация.
+- Знает категории [OWASP Top 10](/glossary/#owasp-top-10) (injection, broken access control, insecure design, ...); находит очевидные дефекты в собственном PR — захардкоженный секрет, конкатенация SQL, отсутствующая проверка авторизации, небезопасная десериализация.
 - Запускает SAST и поиск секретов локально перед пушем: хук на коммит (`gitleaks`, `detect-secrets`) плюс линтер языка (`gosec`, `bandit`, `eslint-plugin-security`).
 
 **L4**
@@ -45,7 +45,7 @@ status: draft
 
 - **SAST:** [Semgrep](https://semgrep.dev/) (работает по правилам, быстрый, свои правила пишутся легко), [CodeQL](https://codeql.github.com/) (глубокий семантический анализ, GitHub), [gosec](https://github.com/securego/gosec) (Go), [Bandit](https://bandit.readthedocs.io/) (Python), [SonarQube](https://www.sonarsource.com/products/sonarqube/). По моим наблюдениям, Semgrep чаще берут как первый шаг — низкий порог входа и читаемые правила.
 - **SCA:** [govulncheck](https://pkg.go.dev/golang.org/x/vuln/cmd/govulncheck) (Go, официальный, фильтрует по реально вызываемым путям), [Snyk](https://snyk.io/), [Dependabot](https://github.com/dependabot), [Trivy](https://trivy.dev/).
-- **Secret scanning:** [gitleaks](https://github.com/gitleaks/gitleaks), [trufflehog](https://github.com/trufflesecurity/trufflehog) — в pre-commit и в CI (см. [Secrets Management](/The-Way-of-SRE/practices/secrets-management/)).
+- **Secret scanning:** [gitleaks](https://github.com/gitleaks/gitleaks), [trufflehog](https://github.com/trufflesecurity/trufflehog) — в pre-commit и в CI (см. [Secrets Management](/practices/secrets-management/)).
 - **DAST** (дополняет, не заменяет): [OWASP ZAP](https://www.zaproxy.org/), [Burp Suite](https://portswigger.net/burp) — динамическая проверка работающего приложения.
 - В своём CLI [jtsekret](https://github.com/jtprogru/jtsekret) (менеджер личных секретов на Go) у меня в CI стоит минимальный базовый гейт — `golangci-lint` + `govulncheck ./...`. Это дешёвый уровень для небольшого проекта: govulncheck ловит уязвимые версии в графе модулей, причём только если уязвимая функция реально вызывается. Отдельно — решения по дизайну, влияющие на безопасность: секреты передаются в дочерний процесс через pipe, а не через argv (где они видны в `ps`) и не через env (где утекают в дочерние процессы и core dumps), локальный кэш шифрованный. Эти решения — ровно то, что должно всплывать в security review, а не оставаться в голове автора.
 
@@ -69,13 +69,13 @@ SAST, SCA и secret scanning стоят как гейт, а не как сове
 
 ## Связанные листья
 
-- **[Secrets Management](/The-Way-of-SRE/practices/secrets-management/)** — secret scanning пересекается напрямую: security code review ловит захардкоженный секрет до merge, а Secrets Management отвечает за жизнь того, что должно лежать в хранилище.
-- **[Threat Modeling](/The-Way-of-SRE/practices/threat-modeling/)** — модель угроз на этапе проектирования говорит, *что* искать в ревью; ревью проверяет, что заявленные меры защиты в коде действительно есть.
-- **[Vulnerability Management](/The-Way-of-SRE/practices/vulnerability-management/)** — граница: ревью находит дефекты в своём коде до мержа, VM реагирует на известные CVE в зависимостях. Инструменты SAST и SCA у них общие.
-- **[Supply Chain Security](/The-Way-of-SRE/practices/supply-chain-security/)** — часть SCA внутри ревью, то есть проверка зависимостей, — частный случай гигиены цепочки поставок; воспроизводимые сборки и подпись артефактов лежат слоем рядом.
-- **[CI/CD](/The-Way-of-SRE/engineering/ci-cd/)** — SAST / SCA / secret-scanning гейты живут в pipeline; именно CI превращает их из совета в обязательство.
-- **[Change Governance](/The-Way-of-SRE/practices/change-governance/)** — обязательное ревью по безопасности для рискованных классов кода — часть политики изменений наряду со схемой согласования.
-- **[Security Chaos Engineering](/The-Way-of-SRE/practices/security-chaos-engineering/)** — SCR проверяет код на дефекты до деплоя; SCE проверяет, что контроли безопасности реально работают в проде.
+- **[Secrets Management](/practices/secrets-management/)** — secret scanning пересекается напрямую: security code review ловит захардкоженный секрет до merge, а Secrets Management отвечает за жизнь того, что должно лежать в хранилище.
+- **[Threat Modeling](/practices/threat-modeling/)** — модель угроз на этапе проектирования говорит, *что* искать в ревью; ревью проверяет, что заявленные меры защиты в коде действительно есть.
+- **[Vulnerability Management](/practices/vulnerability-management/)** — граница: ревью находит дефекты в своём коде до мержа, VM реагирует на известные CVE в зависимостях. Инструменты SAST и SCA у них общие.
+- **[Supply Chain Security](/practices/supply-chain-security/)** — часть SCA внутри ревью, то есть проверка зависимостей, — частный случай гигиены цепочки поставок; воспроизводимые сборки и подпись артефактов лежат слоем рядом.
+- **[CI/CD](/engineering/ci-cd/)** — SAST / SCA / secret-scanning гейты живут в pipeline; именно CI превращает их из совета в обязательство.
+- **[Change Governance](/practices/change-governance/)** — обязательное ревью по безопасности для рискованных классов кода — часть политики изменений наряду со схемой согласования.
+- **[Security Chaos Engineering](/practices/security-chaos-engineering/)** — SCR проверяет код на дефекты до деплоя; SCE проверяет, что контроли безопасности реально работают в проде.
 
 ## Открытые вопросы
 

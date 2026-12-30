@@ -9,7 +9,7 @@ status: draft
 
 У меня есть несколько своих проектов в Yandex Cloud: [`yccli`](https://github.com/jtprogru/yccli) — плагин для zsh с шестью десятками алиасов и восемью десятками функций поверх `yc` CLI, покрывает iam, vpc, managed-k8s, lockbox, KMS и управляемые базы; [`yc-quotas-exporter`](https://github.com/jtprogru/yc-quotas-exporter) — экспортер квот Yandex Cloud для Prometheus (типичная эксплуатационная задача: квота — это не справочная информация, это жёсткий предел); [`evo-tf-argocd`](https://github.com/jtprogru/evo-tf-argocd) — демонстрационная инфраструктура под Cloud.ru Evolution Managed Kubernetes. Лист написан с упором на стек Yandex Cloud, но сами понятия — разделённая ответственность, управляемое против своего, квота как SLI, несколько регионов — переносятся на любое крупное облако.
 
-Граница: [Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/) — про то, *как выдавать* облачные ресурсы (Terraform, Pulumi); этот лист — про то, *как они устроены и как ломаются*. [Containerization & Orchestration](/The-Way-of-SRE/engineering/container-orchestration/) — про k8s как абстракцию; здесь — про управляемый k8s как сервис провайдера. [Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/) — про экономику облака; здесь — про техническую сторону тех же сервисов.
+Граница: [Infrastructure as Code](/engineering/infrastructure-as-code/) — про то, *как выдавать* облачные ресурсы (Terraform, Pulumi); этот лист — про то, *как они устроены и как ломаются*. [Containerization & Orchestration](/engineering/container-orchestration/) — про k8s как абстракцию; здесь — про управляемый k8s как сервис провайдера. [Cloud Cost Control](/engineering/cloud-cost-control/) — про экономику облака; здесь — про техническую сторону тех же сервисов.
 
 ## Что должен уметь
 
@@ -27,8 +27,8 @@ status: draft
 
 **L5**
 - Проектирует архитектуру на несколько зон: балансировщик и минимум две зоны, управляемые сервисы с автоматическим переключением, состояние не заперто в одной зоне. Различает, какие сервисы провайдера действительно работают в нескольких зонах, а какие зональны, и репликация докручивается сверху.
-- Проектирует план восстановления для облака: копии в другой регион (управляемые базы, объектное хранилище), runbook на полную потерю региона, RPO и RTO с учётом ограничений конкретного провайдера. См. [DR Policy & Stakeholders](/The-Way-of-SRE/culture/dr-policy/).
-- Понимает модель тарификации: что списывается посекундно, что почасово, что фиксировано в месяц; исходящий трафик как скрытая статья; резервы, спот и прерываемые машины как размен (см. [Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/)).
+- Проектирует план восстановления для облака: копии в другой регион (управляемые базы, объектное хранилище), runbook на полную потерю региона, RPO и RTO с учётом ограничений конкретного провайдера. См. [DR Policy & Stakeholders](/culture/dr-policy/).
+- Понимает модель тарификации: что списывается посекундно, что почасово, что фиксировано в месяц; исходящий трафик как скрытая статья; резервы, спот и прерываемые машины как размен (см. [Cloud Cost Control](/engineering/cloud-cost-control/)).
 - Различает инциденты в control plane и в data plane. Когда лежит control plane, уже запущенные нагрузки часто живут, но выкатить или отмасштабировать ничего нельзя. Когда лежит data plane, лежат и сервисы. Мониторится это по-разному.
 
 **L6+**
@@ -57,7 +57,7 @@ status: draft
 - **CLI провайдера** — `aws`, `gcloud`, `az`, `yc`. По моим наблюдениям, разница между инженером, который свободно живёт в облаке, и тем, кто нет, — это привычка работать через CLI и API, а не через веб-консоль. Консоль хороша, чтобы осмотреться; всё, что делается повторно, уезжает в CLI и в код.
 - **[`yccli`](https://github.com/jtprogru/yccli)** — мой плагин для zsh с алиасами к `yc`. Покрывает iam, vpc, compute, managed-k8s, lockbox, KMS, управляемые базы. Держу его именно для того, чтобы не помнить наизусть длинные команды.
 - **[`yc-quotas-exporter`](https://github.com/jtprogru/yc-quotas-exporter)** — экспортер квот Yandex Cloud для Prometheus. Образец подхода «квота как SLI»: тащим квоты метрикой, алертим на пороге.
-- **[Terraform](https://www.terraform.io/)** / **[Pulumi](https://www.pulumi.com/)** — основной инструмент описания облака кодом. Подробнее — в [Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/).
+- **[Terraform](https://www.terraform.io/)** / **[Pulumi](https://www.pulumi.com/)** — основной инструмент описания облака кодом. Подробнее — в [Infrastructure as Code](/engineering/infrastructure-as-code/).
 - **[CloudFormation](https://aws.amazon.com/cloudformation/)** (AWS) / **[Deployment Manager](https://cloud.google.com/deployment-manager)** (GCP) — родные средства провайдеров. По моим наблюдениям, чаще выбирают Terraform: он работает поверх нескольких облаков и вокруг него большое сообщество, а родные средства берут, когда нужны возможности конкретного провайдера.
 - **[CloudTrail](https://aws.amazon.com/cloudtrail/)** / **[Cloud Audit Logs](https://cloud.google.com/audit-logs)** / **[Yandex Cloud Audit Trails](https://yandex.cloud/en/services/audit-trails)** — журнал вызовов API. Включать по умолчанию во всех окружениях; на инциденте это главный источник истины по вопросу «кто что сделал».
 - **[Steampipe](https://steampipe.io/)** / **[CloudQuery](https://www.cloudquery.io/)** — SQL поверх API облака. Удобно для инвентаризации, проверок на соответствие и разовых аудитов.
@@ -86,14 +86,14 @@ status: draft
 
 ## Связанные листья
 
-- **[Infrastructure as Code](/The-Way-of-SRE/engineering/infrastructure-as-code/)** — Terraform и Pulumi — основной способ управлять облачными ресурсами; CLI и консоль остаются для разведки, а не для повторяемых операций.
-- **[Containerization & Orchestration](/The-Way-of-SRE/engineering/container-orchestration/)** — управляемый Kubernetes (EKS, GKE, AKS, Yandex Managed Kubernetes) — частный случай сервиса провайдера со своей границей ответственности.
-- **[Networking](/The-Way-of-SRE/engineering/networking/)** — VPC, подсети, балансировщики, сетевые связки — сетевые кирпичики, у каждого провайдера свои абстракции.
-- **[Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/)** — модель тарификации провайдера — исходные данные для всего цикла FinOps.
-- **[Capacity Planning](/The-Way-of-SRE/engineering/capacity-planning/)** — квоты провайдера — отдельная ось планирования; «квота как SLI» — паттерн оттуда.
-- **[Backup & Restore](/The-Way-of-SRE/engineering/backup-restore/)** — резервная копия от провайдера не заменяет ваш runbook; проверенное восстановление обязательно.
-- **[DR Policy & Stakeholders](/The-Way-of-SRE/culture/dr-policy/)** — второй регион и копии между регионами — стратегическое решение, а не техническое.
-- **[Secrets Management](/The-Way-of-SRE/practices/secrets-management/)** — родные KMS и хранилища секретов у провайдера обычно выигрывают у развёрнутых самостоятельно.
+- **[Infrastructure as Code](/engineering/infrastructure-as-code/)** — Terraform и Pulumi — основной способ управлять облачными ресурсами; CLI и консоль остаются для разведки, а не для повторяемых операций.
+- **[Containerization & Orchestration](/engineering/container-orchestration/)** — управляемый Kubernetes (EKS, GKE, AKS, Yandex Managed Kubernetes) — частный случай сервиса провайдера со своей границей ответственности.
+- **[Networking](/engineering/networking/)** — VPC, подсети, балансировщики, сетевые связки — сетевые кирпичики, у каждого провайдера свои абстракции.
+- **[Cloud Cost Control](/engineering/cloud-cost-control/)** — модель тарификации провайдера — исходные данные для всего цикла FinOps.
+- **[Capacity Planning](/engineering/capacity-planning/)** — квоты провайдера — отдельная ось планирования; «квота как SLI» — паттерн оттуда.
+- **[Backup & Restore](/engineering/backup-restore/)** — резервная копия от провайдера не заменяет ваш runbook; проверенное восстановление обязательно.
+- **[DR Policy & Stakeholders](/culture/dr-policy/)** — второй регион и копии между регионами — стратегическое решение, а не техническое.
+- **[Secrets Management](/practices/secrets-management/)** — родные KMS и хранилища секретов у провайдера обычно выигрывают у развёрнутых самостоятельно.
 
 ## Открытые вопросы
 

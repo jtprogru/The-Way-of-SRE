@@ -33,7 +33,7 @@ node_modules: package.json bun.lock
 
 install: node_modules ## Установить зависимости
 
-dev: node_modules ## Dev-сервер на http://localhost:4321/The-Way-of-SRE/
+dev: node_modules ## Dev-сервер на http://localhost:4321/
 	bun run dev
 
 build: node_modules ## Билд сайта в dist/

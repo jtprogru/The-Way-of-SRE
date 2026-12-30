@@ -42,19 +42,19 @@
 
 ## Карта компетенций
 
-Полная интерактивная карта с листьями (конкретные умения, материалы, best practices) живёт на сайте: <https://jtprogru.github.io/The-Way-of-SRE/>. Карта делится на три ветви:
+Полная интерактивная карта с листьями (конкретные умения, материалы, best practices) живёт на сайте: <https://sre.jtprog.ru/>. Карта делится на три ветви:
 
-- **[SRE Culture](https://jtprogru.github.io/The-Way-of-SRE/culture/)** — нормы, отношения, обмен опытом. Главный объект — люди и нормы. **16 листьев** на полной глубине.
-- **[SRE Engineering](https://jtprogru.github.io/The-Way-of-SRE/engineering/)** — технические компетенции и стек. Главный объект — системы. **36 листьев** на полной глубине.
-- **[SRE Practices](https://jtprogru.github.io/The-Way-of-SRE/practices/)** — операционные процессы и ритуалы. Главный объект — процесс. **29 листьев** на полной глубине.
+- **[SRE Culture](https://sre.jtprog.ru/culture/)** — нормы, отношения, обмен опытом. Главный объект — люди и нормы. **16 листьев** на полной глубине.
+- **[SRE Engineering](https://sre.jtprog.ru/engineering/)** — технические компетенции и стек. Главный объект — системы. **36 листьев** на полной глубине.
+- **[SRE Practices](https://sre.jtprog.ru/practices/)** — операционные процессы и ритуалы. Главный объект — процесс. **29 листьев** на полной глубине.
 
-Всё дерево целиком, от корня до подлистов, — на странице [Mind map](https://jtprogru.github.io/The-Way-of-SRE/mindmap/): двусторонняя карта с зумом, фильтром по приоритету и сворачиванием веток.
+Всё дерево целиком, от корня до подлистов, — на странице [Mind map](https://sre.jtprog.ru/mindmap/): двусторонняя карта с зумом, фильтром по приоритету и сворачиванием веток.
 
-Принцип разделения ветвей, политика контроля детализации, оси priority и SFIA — в [Методологии](https://jtprogru.github.io/The-Way-of-SRE/methodology/).
+Принцип разделения ветвей, политика контроля детализации, оси priority и SFIA — в [Методологии](https://sre.jtprog.ru/methodology/).
 
 ## Roadmap
 
-Последовательность развития компетенций и приоритеты (Must Have / Mandatory / Nice to have / On Demand) — на странице [Приоритеты](https://jtprogru.github.io/The-Way-of-SRE/priorities/) сайта; определения осей — в [Методологии](https://jtprogru.github.io/The-Way-of-SRE/methodology/).
+Последовательность развития компетенций и приоритеты (Must Have / Mandatory / Nice to have / On Demand) — на странице [Приоритеты](https://sre.jtprog.ru/priorities/) сайта; определения осей — в [Методологии](https://sre.jtprog.ru/methodology/).
 
 Изначальный план новых листьев (10 шт) закрыт; следующая фаза — листья из open-questions / TBD-маркеров уже существующих.
 
@@ -63,7 +63,7 @@
 Проект — Astro Starlight. Команды собраны в `Makefile`, `make` без аргументов покажет список:
 
 ```bash
-make dev      # dev-сервер на http://localhost:4321/The-Way-of-SRE/
+make dev      # dev-сервер на http://localhost:4321/
 make build    # билд в dist/
 make preview  # локальный preview готовой сборки
 make e2e      # сборка и браузерные тесты в Chromium, Firefox и WebKit
@@ -93,10 +93,10 @@ make style LEAF=src/content/docs/culture/runbooks.md   # один лист
 
 Все документы публикуются на сайте; исходники — в `src/content/docs/`.
 
-- [Мотивация](https://jtprogru.github.io/The-Way-of-SRE/about/) — зачем проект существует и для кого (`src/content/docs/about.mdx`).
-- [Формат проекта](https://jtprogru.github.io/The-Way-of-SRE/format/) — как устроена карта, шаблон листа, правила контрибуции (`src/content/docs/format.mdx`).
-- [Методология](https://jtprogru.github.io/The-Way-of-SRE/methodology/) — методологический каркас, принцип разделения ветвей, оси priority и SFIA, источники структуры (`src/content/docs/methodology.mdx`).
-- [Шаблоны](https://jtprogru.github.io/The-Way-of-SRE/templates/) — перечень шаблонов документов SRE со ссылками на листья, где они разобраны; сами файлы лежат в [`templates/`](templates/README.md), вне сайта.
+- [Мотивация](https://sre.jtprog.ru/about/) — зачем проект существует и для кого (`src/content/docs/about.mdx`).
+- [Формат проекта](https://sre.jtprog.ru/format/) — как устроена карта, шаблон листа, правила контрибуции (`src/content/docs/format.mdx`).
+- [Методология](https://sre.jtprog.ru/methodology/) — методологический каркас, принцип разделения ветвей, оси priority и SFIA, источники структуры (`src/content/docs/methodology.mdx`).
+- [Шаблоны](https://sre.jtprog.ru/templates/) — перечень шаблонов документов SRE со ссылками на листья, где они разобраны; сами файлы лежат в [`templates/`](templates/README.md), вне сайта.
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — как приносить правки: рабочий процесс, добавление нового листа, проверки перед PR (в репозитории, не на сайте).
 - [`inventory/overlaps.md`](inventory/overlaps.md) — рабочий артефакт ребаланса (в репозитории, не на сайте).
 - [`inventory/tlroadmap-review.md`](inventory/tlroadmap-review.md) — разбор соседнего проекта tlroadmap.io (в репозитории, не на сайте).

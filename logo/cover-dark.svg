@@ -152,6 +152,6 @@
   <text class="note" x="58" y="670">Must Have — база роли</text>
   <circle cx="237" cy="665.5" r="4" fill="none" stroke="#9aa4b2" stroke-width="1.6"/>
   <text class="note" x="250" y="670">остальные приоритеты</text>
-  <text class="note-url" x="1080" y="670" text-anchor="end">jtprogru.github.io/The-Way-of-SRE</text>
-  <text class="note" x="852.4" y="670" text-anchor="end">Цифра в чипе — сколько листьев написано  ·</text>
+  <text class="note-url" x="1080" y="670" text-anchor="end">sre.jtprog.ru</text>
+  <text class="note" x="998.54" y="670" text-anchor="end">Цифра в чипе — сколько листьев написано  ·</text>
 </svg>

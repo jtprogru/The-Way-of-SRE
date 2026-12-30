@@ -7,7 +7,7 @@ status: draft
 
 «Cloudflare лежит — мы тоже лежим, ничего не поделаешь» — позиция, приемлемая для разговора с CEO раз в год, но не каждый месяц. Vendor Reliability — это **инженерная практика**, а не «купить контракт через закупки»: понять зависимости, измерить, как каждый поставщик влияет на SLO, держать запасной путь для критичных и регулярно пересматривать весь список. SRE — естественная точка ответственности, потому что отказ поставщика это инцидент, а сами зависимости видны из топологии. По моим наблюдениям, чаще всего работа с поставщиками в SRE-команде разложена по кусочкам: «счёт от AWS курирует FinOps, страницу статуса Cloudflare смотрит DevOps, Stripe за биллинговой командой», — и в день отказа Cloudflare никто не знает, какие наши сервисы от него критически зависят и какой playbook открывать.
 
-Граница: [Service Ownership](/The-Way-of-SRE/culture/service-ownership/) — каталог *наших* сервисов; этот лист — каталог *их* сервисов, от которых зависим мы. [Supply Chain Security](/The-Way-of-SRE/practices/supply-chain-security/) смотрит на зависимости со стороны безопасности (CVE, SBOM, подписанные артефакты), этот лист — со стороны надёжности (SLA, история отказов, запасной путь). [Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/) — финансовая сторона тех же отношений.
+Граница: [Service Ownership](/culture/service-ownership/) — каталог *наших* сервисов; этот лист — каталог *их* сервисов, от которых зависим мы. [Supply Chain Security](/practices/supply-chain-security/) смотрит на зависимости со стороны безопасности (CVE, SBOM, подписанные артефакты), этот лист — со стороны надёжности (SLA, история отказов, запасной путь). [Cloud Cost Control](/engineering/cloud-cost-control/) — финансовая сторона тех же отношений.
 
 ## Что должен уметь
 
@@ -75,15 +75,15 @@ status: draft
 
 ## Связанные листья
 
-- **[Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/)** — поставщики съедают заметную долю счёта; обязательства перед ними (зарезервированные мощности, многолетние контракты) — часть работы над стоимостью.
-- **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — арифметика составного SLO: наш SLO — произведение SLA поставщиков на нашу собственную надёжность. Их цифры и есть вход для честного обещания.
-- **[Capacity Planning](/The-Way-of-SRE/engineering/capacity-planning/)** — квоты у поставщика, срок ожидания при расширении, концентрация в одном его регионе.
-- **[Supply Chain Security](/The-Way-of-SRE/practices/supply-chain-security/)** — риск поставщика со стороны безопасности (CVE, SBOM, подписанные артефакты); этот лист — со стороны надёжности. Практики соседние и опираются на общий список.
-- **[Service Ownership](/The-Way-of-SRE/culture/service-ownership/)** — каталог сервисов хранит и зависимости от поставщиков; ответственный за отношения с каждым назван явно.
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — отказ поставщика — отдельный класс инцидента; IC проверяет его статус в первые пять минут.
-- **[Resilience Patterns](/The-Way-of-SRE/engineering/resilience-patterns/)** — плавная деградация на случай недоступности поставщика: отдача из кэша, запасной провайдер, урезанный режим.
-- **[Architecture Decision Records](/The-Way-of-SRE/practices/architecture-decision-records/)** — выбор поставщика — типичная ADR; концентрация против диверсификации возвращается снова и снова.
-- **[Composite SLO Methodology](/The-Way-of-SRE/engineering/composite-slo-methodology/)** — SLA поставщиков идут в составную арифметику; этот лист ведёт список, соседний считает по нему.
+- **[Cloud Cost Control](/engineering/cloud-cost-control/)** — поставщики съедают заметную долю счёта; обязательства перед ними (зарезервированные мощности, многолетние контракты) — часть работы над стоимостью.
+- **[SLO Engineering](/engineering/slo-engineering/)** — арифметика составного SLO: наш SLO — произведение SLA поставщиков на нашу собственную надёжность. Их цифры и есть вход для честного обещания.
+- **[Capacity Planning](/engineering/capacity-planning/)** — квоты у поставщика, срок ожидания при расширении, концентрация в одном его регионе.
+- **[Supply Chain Security](/practices/supply-chain-security/)** — риск поставщика со стороны безопасности (CVE, SBOM, подписанные артефакты); этот лист — со стороны надёжности. Практики соседние и опираются на общий список.
+- **[Service Ownership](/culture/service-ownership/)** — каталог сервисов хранит и зависимости от поставщиков; ответственный за отношения с каждым назван явно.
+- **[Incident Response](/practices/incident-response/)** — отказ поставщика — отдельный класс инцидента; IC проверяет его статус в первые пять минут.
+- **[Resilience Patterns](/engineering/resilience-patterns/)** — плавная деградация на случай недоступности поставщика: отдача из кэша, запасной провайдер, урезанный режим.
+- **[Architecture Decision Records](/practices/architecture-decision-records/)** — выбор поставщика — типичная ADR; концентрация против диверсификации возвращается снова и снова.
+- **[Composite SLO Methodology](/engineering/composite-slo-methodology/)** — SLA поставщиков идут в составную арифметику; этот лист ведёт список, соседний считает по нему.
 
 ## Открытые вопросы
 

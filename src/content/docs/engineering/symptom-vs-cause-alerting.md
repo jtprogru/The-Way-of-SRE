@@ -7,7 +7,7 @@ status: draft
 
 «CPU базы выше 80% — будим дежурного» — типичный алерт на причину. При отказе базы он выдаёт полсотни вызовов на один инцидент и парализует дежурство, а при медленном запросе на слабо связанном сервисе будит человека, пока продукт спокойно работает. Алерт на симптом ловит то, что реально чувствует пользователь: задержку, ошибки, доступность. И звонит один раз за инцидент, ровно когда надо. Rob Ewaschuk в 2014 году написал внутренний документ Google «My Philosophy on Alerting», который стал каноном; главы 4 и 6 SRE Book закрепили это в индустрии. Этот лист — про дисциплину различения и про то, как перебрать набор алертов после перехода на подход от SLO.
 
-Граница: [SLI-based Alerting](/The-Way-of-SRE/engineering/sli-based-alerting/) — *как* алерт устроен (SLI как сигнал, скорость сжигания как порог); здесь — *на что именно* алертить. [Alert Fatigue Management](/The-Way-of-SRE/engineering/alert-fatigue-management/) — что делать, когда система уже зашумлена; здесь — как не зашумлять её с самого начала.
+Граница: [SLI-based Alerting](/engineering/sli-based-alerting/) — *как* алерт устроен (SLI как сигнал, скорость сжигания как порог); здесь — *на что именно* алертить. [Alert Fatigue Management](/engineering/alert-fatigue-management/) — что делать, когда система уже зашумлена; здесь — как не зашумлять её с самого начала.
 
 ## Что должен уметь
 
@@ -67,13 +67,13 @@ status: draft
 
 ## Связанные листья
 
-- **[SLI-based Alerting](/The-Way-of-SRE/engineering/sli-based-alerting/)** — там про то, *как* устроен алерт (SLI, порог, скорость сжигания), здесь — *на что* алертить. Читать вместе.
-- **[Synthetic Monitoring](/The-Way-of-SRE/engineering/synthetic-monitoring/)** — как заметить сбой снаружи, когда запрос пользователя даже не дошёл до сервера.
-- **[Alert Fatigue Management](/The-Way-of-SRE/engineering/alert-fatigue-management/)** — что делать, когда набор уже шумит; здесь — как не разводить шум изначально.
-- **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — симптомные алерты привязаны к SLO; скорость сжигания бюджета — каноническая формула порога.
-- **[Runbooks](/The-Way-of-SRE/culture/runbooks/)** — каждый алерт ссылается на runbook, где метрики причин — шаг диагностики, а не условие срабатывания.
-- **[Incident Response](/The-Way-of-SRE/practices/incident-response/)** — алерт, по которому есть что делать, — первый шаг реакции; алерт без действия ломает её с самого начала.
-- **[Resilience Patterns](/The-Way-of-SRE/engineering/resilience-patterns/)** — метрики circuit breaker, повторов и сброса нагрузки — вспомогательные индикаторы, они показывают, что механизмы сработали, и сами по себе никого не будят.
+- **[SLI-based Alerting](/engineering/sli-based-alerting/)** — там про то, *как* устроен алерт (SLI, порог, скорость сжигания), здесь — *на что* алертить. Читать вместе.
+- **[Synthetic Monitoring](/engineering/synthetic-monitoring/)** — как заметить сбой снаружи, когда запрос пользователя даже не дошёл до сервера.
+- **[Alert Fatigue Management](/engineering/alert-fatigue-management/)** — что делать, когда набор уже шумит; здесь — как не разводить шум изначально.
+- **[SLO Engineering](/engineering/slo-engineering/)** — симптомные алерты привязаны к SLO; скорость сжигания бюджета — каноническая формула порога.
+- **[Runbooks](/culture/runbooks/)** — каждый алерт ссылается на runbook, где метрики причин — шаг диагностики, а не условие срабатывания.
+- **[Incident Response](/practices/incident-response/)** — алерт, по которому есть что делать, — первый шаг реакции; алерт без действия ломает её с самого начала.
+- **[Resilience Patterns](/engineering/resilience-patterns/)** — метрики circuit breaker, повторов и сброса нагрузки — вспомогательные индикаторы, они показывают, что механизмы сработали, и сами по себе никого не будят.
 
 ## Открытые вопросы
 

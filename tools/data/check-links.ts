@@ -19,7 +19,6 @@ import { dirname, join, resolve } from 'node:path';
 
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const DIST = `${REPO}/dist`;
-const BASE = '/The-Way-of-SRE/';
 
 if (!existsSync(DIST)) {
   console.error('нет dist/ — сначала `make build`');
@@ -33,8 +32,8 @@ let checked = 0;
 for (const page of pages) {
   const html = readFileSync(join(DIST, page), 'utf8');
   for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
-    if (!href.startsWith(BASE)) continue;
-    const path = href.slice(BASE.length).split('#')[0].split('?')[0];
+    if (!href.startsWith('/') || href.startsWith('//')) continue;
+    const path = href.slice(1).split('#')[0].split('?')[0];
     checked++;
     const target = path === '' || path.endsWith('/') ? join(path, 'index.html') : path;
     if (existsSync(join(DIST, target))) continue;

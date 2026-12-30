@@ -4,7 +4,7 @@ body:
       value: |
         Здесь обсуждаем идеи до того, как они станут работой: новый лист, перенос листа под другой L1, новый L1, изменения сайта. Когда идея созрела и понятно, куда её вешать, заводится issue по шаблону «Предложение листа».
 
-        Перед тем как писать: поищи похожие обсуждения и issue, сверь идею с [Методологией](https://jtprogru.github.io/The-Way-of-SRE/methodology/). Одна идея — одна дискуссия. Фактические ошибки в листьях — сразу в [issue](https://github.com/jtprogru/The-Way-of-SRE/issues/new/choose), уязвимости — приватно по [SECURITY.md](https://github.com/jtprogru/The-Way-of-SRE/blob/main/SECURITY.md).
+        Перед тем как писать: поищи похожие обсуждения и issue, сверь идею с [Методологией](https://sre.jtprog.ru/methodology/). Одна идея — одна дискуссия. Фактические ошибки в листьях — сразу в [issue](https://github.com/jtprogru/The-Way-of-SRE/issues/new/choose), уязвимости — приватно по [SECURITY.md](https://github.com/jtprogru/The-Way-of-SRE/blob/main/SECURITY.md).
 
   - type: dropdown
     id: kind

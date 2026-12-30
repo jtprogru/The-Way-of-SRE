@@ -6,7 +6,7 @@ body:
     id: url
     attributes:
       label: Страница
-      placeholder: https://jtprogru.github.io/The-Way-of-SRE/mindmap/
+      placeholder: https://sre.jtprog.ru/mindmap/
     validations:
       required: true
 

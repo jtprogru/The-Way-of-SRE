@@ -1,6 +1,6 @@
 # Шаблон: Постмортем
 
-Постмортем — документ разбора инцидента: хронология на фактах, факторы вклада и задачи, которые из них следуют. Как ведут сам разбор, описано в листе [Blameless Postmortem](https://jtprogru.github.io/The-Way-of-SRE/practices/blameless-postmortem/). Почему в шаблоне стоят факторы вклада, а не корневая причина, объясняет лист [Postmortem Culture](https://jtprogru.github.io/The-Way-of-SRE/culture/postmortem-culture/).
+Постмортем — документ разбора инцидента: хронология на фактах, факторы вклада и задачи, которые из них следуют. Как ведут сам разбор, описано в листе [Blameless Postmortem](https://sre.jtprog.ru/practices/blameless-postmortem/). Почему в шаблоне стоят факторы вклада, а не корневая причина, объясняет лист [Postmortem Culture](https://sre.jtprog.ru/culture/postmortem-culture/).
 
 Разделы «Что сработало», «Что не сработало» и «Где нам повезло» повторяют пример постмортема из [SRE Book](https://sre.google/sre-book/example-postmortem/).
 

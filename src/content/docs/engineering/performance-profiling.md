@@ -7,7 +7,7 @@ status: draft
 
 «Сервис тормозит, надо оптимизировать» — самая частая фраза, после которой инженер начинает менять код наугад. Ни одного измерения. Performance & Profiling — это **дисциплина измерения перед оптимизацией**: снять профиль через pprof, `perf` или flame graph, увидеть, где горит на самом деле, а не где казалось, и только потом трогать код. Я регулярно вижу циклы «оптимизировали неделю, сделали хуже» именно потому, что горячая точка была не там. Знаменитое «преждевременная оптимизация — корень всех зол» у Кнута ровно об этом: оптимизация без измерения почти всегда трата времени. Flame graph, придуманный Бренданом Греггом в 2011 году, и pprof, выросший из gperftools в Google, — два самых заметных инструмента; метод USE (Utilization, Saturation, Errors) — самая практичная методика.
 
-Граница: [Capacity Planning](/The-Way-of-SRE/engineering/capacity-planning/) — «хватит ли ресурсов»; здесь — «правильно ли используем те, что есть». [SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/) — *что* мерить, SLI как обещание пользователю; профилирование — *как именно* копать, когда этот SLI просел. [Programming Languages](/The-Way-of-SRE/engineering/programming-languages/) — инструменты конкретного языка (pprof для Go, py-spy для Python); здесь — методика поверх любого из них.
+Граница: [Capacity Planning](/engineering/capacity-planning/) — «хватит ли ресурсов»; здесь — «правильно ли используем те, что есть». [SLO Engineering](/engineering/slo-engineering/) — *что* мерить, SLI как обещание пользователю; профилирование — *как именно* копать, когда этот SLI просел. [Programming Languages](/engineering/programming-languages/) — инструменты конкретного языка (pprof для Go, py-spy для Python); здесь — методика поверх любого из них.
 
 ## Что должен уметь
 
@@ -29,7 +29,7 @@ status: draft
 
 **L6+**
 - Строит бюджет задержки: у каждого сервиса он расписан по составляющим (сеть, процессор, диск, вызовы соседей), отслеживается во времени, а отклонение поднимает алерт.
-- Связывает работу над производительностью с программой SLO: оптимизация нацелена на изменение конкретного SLI, а не на «общую скорость», а эффективность использования ресурсов считается явно, через стоимость запроса (см. [Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/)).
+- Связывает работу над производительностью с программой SLO: оптимизация нацелена на изменение конкретного SLI, а не на «общую скорость», а эффективность использования ресурсов считается явно, через стоимость запроса (см. [Cloud Cost Control](/engineering/cloud-cost-control/)).
 
 ## Материалы
 
@@ -81,13 +81,13 @@ Flame graph читается по ширине. Не сверху вниз. Ча
 
 ## Связанные листья
 
-- **[Programming Languages](/The-Way-of-SRE/engineering/programming-languages/)** — у каждого языка свои инструменты (pprof для Go, async-profiler для JVM, py-spy для Python); устройство самого языка определяет, какие проблемы производительности вообще возможны.
-- **[Shell & CLI Craft](/The-Way-of-SRE/engineering/shell-cli-craft/)** — `perf`, `strace`, `bpftrace` живут в командной строке; работа с производительностью требует беглости в shell.
-- **[Operating Systems](/The-Way-of-SRE/engineering/operating-systems/)** — профилирование на уровне ядра (eBPF, события `perf`, ftrace) — это внутренности системы; выше L5 без них не получится.
-- **[Capacity Planning](/The-Way-of-SRE/engineering/capacity-planning/)** — «хватит ли ресурсов» и «правильно ли мы их тратим» — две стороны одной задачи.
-- **[SLO Engineering](/The-Way-of-SRE/engineering/slo-engineering/)** — SLI определяет, что мерить; профилирование отвечает на вопрос, куда копать, когда он просел.
-- **[Cloud Cost Control](/The-Way-of-SRE/engineering/cloud-cost-control/)** — эффективность, найденная профилировщиком, — вход для решений по деньгам; стоимость запроса неплохо отражает качество этой работы.
-- **[Networking](/The-Way-of-SRE/engineering/networking/)** — профилирование со стороны сети (`tcpdump`, дампы, `mtr`) — отдельная подобласть со своими инструментами.
+- **[Programming Languages](/engineering/programming-languages/)** — у каждого языка свои инструменты (pprof для Go, async-profiler для JVM, py-spy для Python); устройство самого языка определяет, какие проблемы производительности вообще возможны.
+- **[Shell & CLI Craft](/engineering/shell-cli-craft/)** — `perf`, `strace`, `bpftrace` живут в командной строке; работа с производительностью требует беглости в shell.
+- **[Operating Systems](/engineering/operating-systems/)** — профилирование на уровне ядра (eBPF, события `perf`, ftrace) — это внутренности системы; выше L5 без них не получится.
+- **[Capacity Planning](/engineering/capacity-planning/)** — «хватит ли ресурсов» и «правильно ли мы их тратим» — две стороны одной задачи.
+- **[SLO Engineering](/engineering/slo-engineering/)** — SLI определяет, что мерить; профилирование отвечает на вопрос, куда копать, когда он просел.
+- **[Cloud Cost Control](/engineering/cloud-cost-control/)** — эффективность, найденная профилировщиком, — вход для решений по деньгам; стоимость запроса неплохо отражает качество этой работы.
+- **[Networking](/engineering/networking/)** — профилирование со стороны сети (`tcpdump`, дампы, `mtr`) — отдельная подобласть со своими инструментами.
 
 ## Открытые вопросы
 

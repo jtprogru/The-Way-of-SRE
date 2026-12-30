@@ -5,9 +5,9 @@ sfia: [4, 5, 6]
 status: draft
 ---
 
-«Поставим service mesh, и mTLS, повторы и трассировка будут из коробки». После такой позиции я регулярно вижу команды, у которых mesh стал новой точкой отказа: управляющий слой со своей недоступностью, прокси в каждом поде плюс лишние сотни миллисекунд к старту, а инцидент теперь разбирается через два слоя логов — приложение и Envoy. Инструмент мощный, спору нет. Но это **инфраструктурный слой**, и эксплуатировать его придётся с той же зрелостью, что и сам Kubernetes (см. [Containerization & Orchestration](/The-Way-of-SRE/engineering/container-orchestration/)). Этот лист — про то, когда mesh оправдан, как он устроен и чем за него платят в проде.
+«Поставим service mesh, и mTLS, повторы и трассировка будут из коробки». После такой позиции я регулярно вижу команды, у которых mesh стал новой точкой отказа: управляющий слой со своей недоступностью, прокси в каждом поде плюс лишние сотни миллисекунд к старту, а инцидент теперь разбирается через два слоя логов — приложение и Envoy. Инструмент мощный, спору нет. Но это **инфраструктурный слой**, и эксплуатировать его придётся с той же зрелостью, что и сам Kubernetes (см. [Containerization & Orchestration](/engineering/container-orchestration/)). Этот лист — про то, когда mesh оправдан, как он устроен и чем за него платят в проде.
 
-Граница: [Networking](/The-Way-of-SRE/engineering/networking/) — про сетевой стек как среду передачи (TCP, TLS, HTTP); здесь — про надстройку уровня приложения поверх трафика между подами. [Resilience Patterns](/The-Way-of-SRE/engineering/resilience-patterns/) — про сами паттерны (повторы, circuit breaker, таймауты); mesh — одна из их инфраструктурных реализаций. [Workload Identity](/The-Way-of-SRE/practices/workload-identity/) — пересечение через mTLS как замену общим секретам.
+Граница: [Networking](/engineering/networking/) — про сетевой стек как среду передачи (TCP, TLS, HTTP); здесь — про надстройку уровня приложения поверх трафика между подами. [Resilience Patterns](/engineering/resilience-patterns/) — про сами паттерны (повторы, circuit breaker, таймауты); mesh — одна из их инфраструктурных реализаций. [Workload Identity](/practices/workload-identity/) — пересечение через mTLS как замену общим секретам.
 
 ## Что должен уметь
 
@@ -25,8 +25,8 @@ status: draft
 - Понимает модель безопасности: как часто ротируются сертификаты, откуда растёт корень доверия (внешний удостоверяющий центр или встроенный), как политики доступа работают на уровне приложения.
 
 **L6+**
-- Решает «mesh или нет» для конкретной системы: формулирует критерии в [ADR](/The-Way-of-SRE/practices/architecture-decision-records/) и готов аргументировать «пока без него» так же убедительно, как «давайте поставим».
-- Готов к инциденту уровня «mesh лёг»: откат управляющего слоя, отключение подстановки прокси меткой на пространстве имён, возврат к прямому трафику между подами. Держит [runbook](/The-Way-of-SRE/culture/runbooks/) на нездоровый управляющий слой.
+- Решает «mesh или нет» для конкретной системы: формулирует критерии в [ADR](/practices/architecture-decision-records/) и готов аргументировать «пока без него» так же убедительно, как «давайте поставим».
+- Готов к инциденту уровня «mesh лёг»: откат управляющего слоя, отключение подстановки прокси меткой на пространстве имён, возврат к прямому трафику между подами. Держит [runbook](/culture/runbooks/) на нездоровый управляющий слой.
 
 ## Материалы
 
@@ -74,14 +74,14 @@ mTLS — не бесплатная безопасность, а новый сп�
 
 ## Связанные листья
 
-- **[Networking](/The-Way-of-SRE/engineering/networking/)** — mesh работает поверх TCP, HTTP и gRPC; без свободного владения сетью инцидент внутри него не разобрать.
-- **[Containerization & Orchestration](/The-Way-of-SRE/engineering/container-orchestration/)** — mesh живёт внутри Kubernetes; подстановка прокси, вебхуки admission и сетевые политики — прямое пересечение с эксплуатацией кластера.
-- **[Resilience Patterns](/The-Way-of-SRE/engineering/resilience-patterns/)** — повторы, circuit breaker и таймауты — это паттерны, mesh — одна из реализаций; библиотека в коде остаётся альтернативой.
-- **[Progressive Delivery](/The-Way-of-SRE/practices/progressive-delivery/)** — перевод трафика через mesh — механизм для канарейки и blue-green; политика и автоматический откат по SLI живут слоем выше.
-- **[Workload Identity](/The-Way-of-SRE/practices/workload-identity/)** — mTLS через mesh заменяет общие секреты как способ аутентификации между сервисами.
-- **[Secrets Management](/The-Way-of-SRE/practices/secrets-management/)** — корень доверия для сертификатов mTLS; ротация сертификатов — полноценная операция со своим runbook.
-- **[SLI-based Alerting](/The-Way-of-SRE/engineering/sli-based-alerting/)** — mesh отдаёт RED-метрики из коробки, но алерты всё равно ставятся на симптомы бизнес-сервисов, а не на внутренности самого mesh.
-- **[Architecture Decision Records](/The-Way-of-SRE/practices/architecture-decision-records/)** — выбор mesh или отказ от него — классический кандидат в ADR.
+- **[Networking](/engineering/networking/)** — mesh работает поверх TCP, HTTP и gRPC; без свободного владения сетью инцидент внутри него не разобрать.
+- **[Containerization & Orchestration](/engineering/container-orchestration/)** — mesh живёт внутри Kubernetes; подстановка прокси, вебхуки admission и сетевые политики — прямое пересечение с эксплуатацией кластера.
+- **[Resilience Patterns](/engineering/resilience-patterns/)** — повторы, circuit breaker и таймауты — это паттерны, mesh — одна из реализаций; библиотека в коде остаётся альтернативой.
+- **[Progressive Delivery](/practices/progressive-delivery/)** — перевод трафика через mesh — механизм для канарейки и blue-green; политика и автоматический откат по SLI живут слоем выше.
+- **[Workload Identity](/practices/workload-identity/)** — mTLS через mesh заменяет общие секреты как способ аутентификации между сервисами.
+- **[Secrets Management](/practices/secrets-management/)** — корень доверия для сертификатов mTLS; ротация сертификатов — полноценная операция со своим runbook.
+- **[SLI-based Alerting](/engineering/sli-based-alerting/)** — mesh отдаёт RED-метрики из коробки, но алерты всё равно ставятся на симптомы бизнес-сервисов, а не на внутренности самого mesh.
+- **[Architecture Decision Records](/practices/architecture-decision-records/)** — выбор mesh или отказ от него — классический кандидат в ADR.
 
 ## Открытые вопросы
 

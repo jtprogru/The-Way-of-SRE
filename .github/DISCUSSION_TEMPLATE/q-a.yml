@@ -18,7 +18,7 @@ body:
     attributes:
       label: Страница карты
       description: Если вопрос про конкретный лист или раздел
-      placeholder: https://jtprogru.github.io/The-Way-of-SRE/culture/runbooks/
+      placeholder: https://sre.jtprog.ru/culture/runbooks/
 
   - type: textarea
     id: tried
