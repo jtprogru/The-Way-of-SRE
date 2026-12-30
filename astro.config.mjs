@@ -40,8 +40,10 @@ const legacyRedirects = Object.fromEntries([
 
 // Production config: The Way of SRE roadmap site.
 // Деплой автоматический через .github/workflows/deploy-site.yml на push в main.
+const site = 'https://sre.jtprog.ru';
+
 export default defineConfig({
-  site: 'https://sre.jtprog.ru',
+  site,
   redirects: legacyRedirects,
   integrations: [
     starlight({
@@ -70,10 +72,11 @@ export default defineConfig({
       // Starlight использует эту секцию для порядка страниц в пагинации.
       sidebar: toStarlightSidebar(),
       customCss: ['./src/styles/custom.css'],
-      // Свёрнутость сайдбара применяется до первой отрисовки: иначе на
-      // каждой навигации панель успевала бы мигнуть полной шириной.
-      // Тот же приём, что у ThemeProvider самого Starlight.
       head: [
+        { tag: 'meta', attrs: { property: 'og:image', content: `${site}/og-image.png` } },
+        // Свёрнутость сайдбара применяется до первой отрисовки: иначе на
+        // каждой навигации панель успевала бы мигнуть полной шириной.
+        // Тот же приём, что у ThemeProvider самого Starlight.
         {
           tag: 'script',
           content:
